@@ -1,5 +1,10 @@
 
+import matplotlib
+matplotlib.use("Agg")  # Générer les graphiques sans ouvrir de fenêtre
+
 import matplotlib.pyplot as plt
+import io
+import base64
 
 from Analytics.statistiques import (
     calculer_total_depenses,
@@ -7,6 +12,22 @@ from Analytics.statistiques import (
     calculer_depenses_par_categorie,
     calculer_depenses_par_mois,
 )
+
+
+def convertir_graphique_en_image():
+    """Convertit le graphique Matplotlib en image PNG encodée en Base64."""
+
+    buffer = io.BytesIO()
+
+    plt.savefig(buffer, format="png", bbox_inches="tight")
+    buffer.seek(0)
+
+    image = base64.b64encode(buffer.getvalue()).decode("utf-8")
+
+    buffer.close()
+    plt.close()
+
+    return image
 
 
 def graphique_depenses_par_membre(groupe):
@@ -51,19 +72,20 @@ def graphique_depenses_par_membre(groupe):
     plt.legend()
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
-    plt.show()
+
+    return convertir_graphique_en_image()
 
 
 def graphique_depenses_par_categorie(groupe):
-    """Affiche la répartition des dépenses par catégorie."""
+    """Affiche les dépenses par catégorie sous forme de barres."""
 
     depenses = calculer_depenses_par_categorie(groupe)
 
     if not depenses:
-        print("Aucune dépense à afficher.")
-        return
+        return None
 
     categories = list(depenses.keys())
+
     montants = [
         montant / 1000
         for montant in depenses.values()
@@ -79,7 +101,8 @@ def graphique_depenses_par_categorie(groupe):
     plt.xticks(rotation=30)
     plt.grid(axis="y", alpha=0.3)
     plt.tight_layout()
-    plt.show()
+
+    return convertir_graphique_en_image()
 
 
 def graphique_repartition_categories(groupe):
@@ -88,10 +111,10 @@ def graphique_repartition_categories(groupe):
     depenses = calculer_depenses_par_categorie(groupe)
 
     if not depenses:
-        print("Aucune dépense à afficher.")
-        return
+        return None
 
     categories = list(depenses.keys())
+
     montants = [
         montant / 1000
         for montant in depenses.values()
@@ -108,7 +131,9 @@ def graphique_repartition_categories(groupe):
 
     plt.title("Répartition des dépenses")
     plt.axis("equal")
-    plt.show()
+    plt.tight_layout()
+
+    return convertir_graphique_en_image()
 
 
 def graphique_depenses_par_mois(groupe):
@@ -117,10 +142,10 @@ def graphique_depenses_par_mois(groupe):
     depenses = calculer_depenses_par_mois(groupe)
 
     if not depenses:
-        print("Aucune dépense à afficher.")
-        return
+        return None
 
     mois = list(depenses.keys())
+
     montants = [
         montant / 1000
         for montant in depenses.values()
@@ -141,17 +166,19 @@ def graphique_depenses_par_mois(groupe):
     plt.xticks(rotation=30)
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
-    plt.show()
+
+    return convertir_graphique_en_image()
 
 
 def afficher_tous_les_graphiques(groupe):
-    """Affiche tous les graphiques du groupe."""
+    """Génère tous les graphiques du groupe et retourne leurs images."""
 
     if not groupe.depenses:
-        print("Aucune dépense disponible.")
-        return
+        return {}
 
-    graphique_depenses_par_membre(groupe)
-    graphique_depenses_par_categorie(groupe)
-    graphique_repartition_categories(groupe)
-    graphique_depenses_par_mois(groupe)
+    return {
+        "par_membre": graphique_depenses_par_membre(groupe),
+        "par_categorie": graphique_depenses_par_categorie(groupe),
+        "repartition_categories": graphique_repartition_categories(groupe),
+        "par_mois": graphique_depenses_par_mois(groupe)
+    }

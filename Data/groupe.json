@@ -12,6 +12,10 @@
         {
             "id": 3,
             "nom": "Omar"
+        },
+        {
+            "id": 4,
+            "nom": "Ben zina rahma"
         }
     ],
     "depenses": [
@@ -51,6 +55,19 @@
             ],
             "categorie": "Transport",
             "description": "Train"
+        },
+        {
+            "id": 4,
+            "date": "2026-12-09",
+            "montant_millimes": 150000,
+            "payeur_id": 4,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3
+            ],
+            "categorie": "Logement",
+            "description": ""
         }
     ]
 }

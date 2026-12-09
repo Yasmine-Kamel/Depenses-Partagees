@@ -1,0 +1,165 @@
+
+{% extends "base.html" %}
+
+{% block title %}Soldes et règlements | SplitEase{% endblock %}
+
+{% block content %}
+
+<!-- EN-TÊTE -->
+<div class="page-header">
+    <div>
+        <h1>Soldes et règlements</h1>
+        <p>Consultez les soldes des membres et les remboursements nécessaires.</p>
+    </div>
+
+    <div class="page-header-badge">
+        <span>⇄</span>
+        Équilibre du groupe
+    </div>
+</div>
+
+
+<!-- BOUTONS D'EXPORTATION FIXÉS EN HAUT -->
+<div class="export-toolbar">
+
+    <span class="export-title">
+        📥 Exporter le bilan :
+    </span>
+
+    <a href="{{ url_for('exporter_csv') }}" class="export-btn export-csv">
+        📊 Télécharger CSV
+    </a>
+
+    <a href="{{ url_for('exporter_txt') }}" class="export-btn export-txt">
+        📄 Télécharger TXT
+    </a>
+
+</div>
+
+
+<!-- SECTION DES SOLDES -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Soldes des membres</h2>
+            <p>Situation financière de chaque membre du groupe.</p>
+        </div>
+        <span class="section-icon">💰</span>
+    </div>
+
+    {% if soldes %}
+    <div class="members-table-container">
+        <table class="members-table">
+            <thead>
+                <tr>
+                    <th>Membre</th>
+                    <th>Solde</th>
+                    <th>Situation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for membre in membres %}
+                {% set solde = soldes.get(membre.id, 0) %}
+
+                <tr>
+                    <td><strong>{{ membre.nom }}</strong></td>
+
+                    <td>
+                        <strong>
+                            {{ "%.3f"|format(solde|abs / 1000) }} TND
+                        </strong>
+                    </td>
+
+                    <td>
+                        {% if solde > 0 %}
+                            <span class="status-received">
+                                À recevoir
+                            </span>
+                        {% elif solde < 0 %}
+                            <span class="status-paid">
+                                À payer
+                            </span>
+                        {% else %}
+                            <span class="status-balanced">
+                                Équilibré
+                            </span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+    <div class="members-empty">
+        <div class="empty-icon">💰</div>
+        <h3>Aucun solde disponible</h3>
+        <p>Ajoutez des dépenses pour calculer les soldes.</p>
+    </div>
+    {% endif %}
+
+</div>
+
+
+<!-- SECTION DES VIREMENTS -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Virements à effectuer</h2>
+            <p>Liste des remboursements nécessaires pour équilibrer le groupe.</p>
+        </div>
+        <span class="section-icon">⇄</span>
+    </div>
+
+    {% if virements %}
+
+    <div class="members-table-container">
+        <table class="members-table">
+            <thead>
+                <tr>
+                    <th>Débiteur</th>
+                    <th>Créditeur</th>
+                    <th>Montant</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for virement in virements %}
+                <tr>
+                    <td>
+                        <strong>{{ noms_membres[virement.debiteur_id] }}</strong>
+                    </td>
+
+                    <td>
+                        <strong>{{ noms_membres[virement.crediteur_id] }}</strong>
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ "%.3f"|format(virement.montant / 1000) }} TND
+                        </strong>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="members-empty">
+        <div class="empty-icon">✅</div>
+        <h3>Aucun remboursement nécessaire</h3>
+        <p>Tous les membres sont actuellement équilibrés.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

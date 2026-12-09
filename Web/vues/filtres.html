@@ -1,0 +1,215 @@
+
+{% extends "base.html" %}
+
+{% block title %}Filtres et recherche | SplitEase{% endblock %}
+
+{% block content %}
+
+<!-- EN-TÊTE -->
+<div class="page-header">
+    <div>
+        <h1>Filtres et recherche</h1>
+        <p>Recherchez les dépenses selon vos critères.</p>
+    </div>
+
+    <div class="page-header-badge">
+        <span>⌕</span>
+        {{ depenses|length }} résultat(s)
+    </div>
+</div>
+
+
+<!-- FORMULAIRE DE FILTRAGE -->
+<div class="member-form-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Filtrer les dépenses</h2>
+            <p>Sélectionnez un ou plusieurs critères.</p>
+        </div>
+
+        <span class="section-icon">⌕</span>
+    </div>
+
+    <form action="{{ url_for('filtres') }}"
+          method="GET"
+          class="expense-form">
+
+        <div class="expense-form-grid">
+
+            <!-- FILTRE PAR CATEGORIE -->
+            <div class="form-group">
+                <label for="categorie">Catégorie</label>
+
+                <select id="categorie" name="categorie">
+                    <option value="">Toutes les catégories</option>
+
+                    {% for cat in categories %}
+                        <option value="{{ cat }}"
+                            {% if categorie_selectionnee == cat %}
+                                selected
+                            {% endif %}>
+                            {{ cat }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <!-- FILTRE PAR MEMBRE -->
+            <div class="form-group">
+                <label for="membre_id">Membre</label>
+
+                <select id="membre_id" name="membre_id">
+                    <option value="">Tous les membres</option>
+
+                    {% for membre in membres %}
+                        <option value="{{ membre.id }}"
+                            {% if membre_selectionne == membre.id|string %}
+                                selected
+                            {% endif %}>
+                            {{ membre.nom }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <!-- DATE DE DEBUT -->
+            <div class="form-group">
+                <label for="date_debut">Date de début</label>
+
+                <input
+                    type="date"
+                    id="date_debut"
+                    name="date_debut"
+                    value="{{ date_debut }}"
+                >
+            </div>
+
+
+            <!-- DATE DE FIN -->
+            <div class="form-group">
+                <label for="date_fin">Date de fin</label>
+
+                <input
+                    type="date"
+                    id="date_fin"
+                    name="date_fin"
+                    value="{{ date_fin }}"
+                >
+            </div>
+
+        </div>
+
+
+        <!-- BOUTONS -->
+        <div class="expense-form-grid">
+
+            <button type="submit" class="btn-add-member">
+                ⌕ Rechercher
+            </button>
+
+            <a href="{{ url_for('filtres') }}"
+               class="btn-delete-member"
+               style="text-decoration: none; text-align: center;">
+                ↻ Réinitialiser
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- RESULTATS -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Résultats de la recherche</h2>
+            <p>Liste des dépenses correspondant à vos critères.</p>
+        </div>
+    </div>
+
+
+    {% if depenses %}
+
+    <div class="members-table-container">
+
+        <table class="members-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Catégorie</th>
+                    <th>Payeur</th>
+                    <th>Montant</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for depense in depenses %}
+
+                <tr>
+
+                    <td>#{{ depense.id }}</td>
+
+                    <td>
+                        {{ depense.date.strftime('%d/%m/%Y') }}
+                    </td>
+
+                    <td>
+                        {{ depense.description or "—" }}
+                    </td>
+
+                    <td>{{ depense.categorie }}</td>
+
+                    <td>
+                        {% for membre in membres %}
+                            {% if membre.id == depense.payeur_id %}
+                                {{ membre.nom }}
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ "%.3f"|format(depense.montant_millimes / 1000) }}
+                            TND
+                        </strong>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="members-empty">
+
+        <div class="empty-icon">🔎</div>
+
+        <h3>Aucune dépense trouvée</h3>
+
+        <p>Aucune dépense ne correspond aux critères sélectionnés.</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

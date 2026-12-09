@@ -1,0 +1,328 @@
+
+{% extends "base.html" %}
+
+{% block title %}Statistiques | SplitEase{% endblock %}
+
+{% block content %}
+
+<!-- EN-TETE -->
+<div class="page-header">
+    <div>
+        <h1>Statistiques et analyses</h1>
+        <p>Visualisez et analysez les dépenses de votre groupe.</p>
+    </div>
+
+    <div class="page-header-badge">
+        <span>📊</span>
+        Tableau de bord analytique
+    </div>
+</div>
+
+
+<!-- CARTES RECAPITULATIVES -->
+<div class="stats-cards">
+
+    <div class="stats-card">
+        <div class="stats-card-icon">💰</div>
+        <div class="stats-card-info">
+            <p>Total des dépenses</p>
+            <h2>{{ "%.3f"|format(total / 1000) }} TND</h2>
+        </div>
+    </div>
+
+    <div class="stats-card">
+        <div class="stats-card-icon">🧾</div>
+        <div class="stats-card-info">
+            <p>Nombre de dépenses</p>
+            <h2>{{ nombre }}</h2>
+        </div>
+    </div>
+
+    <div class="stats-card">
+        <div class="stats-card-icon">📈</div>
+        <div class="stats-card-info">
+            <p>Dépense moyenne</p>
+            <h2>{{ "%.3f"|format(moyenne / 1000) }} TND</h2>
+        </div>
+    </div>
+
+    <div class="stats-card">
+        <div class="stats-card-icon">📂</div>
+        <div class="stats-card-info">
+            <p>Nombre de catégories</p>
+            <h2>{{ depenses_categories|length }}</h2>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- DEPENSES PAR MEMBRE -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Dépenses par membre</h2>
+            <p>Comparaison entre les montants payés et les parts dues.</p>
+        </div>
+        <span class="section-icon">👥</span>
+    </div>
+
+    {% if noms_membres %}
+
+    <div class="members-table-container">
+        <table class="members-table">
+
+            <thead>
+                <tr>
+                    <th>Membre</th>
+                    <th>Total payé</th>
+                    <th>Part due</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for membre_id, nom in noms_membres.items() %}
+                <tr>
+                    <td><strong>{{ nom }}</strong></td>
+
+                    <td>
+                        {{ "%.3f"|format(total_paye.get(membre_id, 0) / 1000) }} TND
+                    </td>
+
+                    <td>
+                        {{ "%.3f"|format(total_du.get(membre_id, 0) / 1000) }} TND
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="members-empty">
+        <div class="empty-icon">👥</div>
+        <h3>Aucun membre disponible</h3>
+        <p>Ajoutez des membres pour consulter les statistiques.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- DEPENSES PAR CATEGORIE -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Dépenses par catégorie</h2>
+            <p>Répartition des dépenses selon leur catégorie.</p>
+        </div>
+        <span class="section-icon">📂</span>
+    </div>
+
+    {% if depenses_categories %}
+
+    <div class="members-table-container">
+        <table class="members-table">
+
+            <thead>
+                <tr>
+                    <th>Catégorie</th>
+                    <th>Montant total</th>
+                    <th>Pourcentage</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for categorie, montant in depenses_categories.items() %}
+                <tr>
+                    <td><strong>{{ categorie }}</strong></td>
+
+                    <td>
+                        {{ "%.3f"|format(montant / 1000) }} TND
+                    </td>
+
+                    <td>
+                        {{ pourcentages.get(categorie, 0) }} %
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="members-empty">
+        <div class="empty-icon">📂</div>
+        <h3>Aucune catégorie disponible</h3>
+        <p>Ajoutez des dépenses pour afficher leur répartition.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- GRAPHIQUES MATPLOTLIB -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Visualisation graphique des dépenses</h2>
+            <p>Graphiques générés avec Python et Matplotlib.</p>
+        </div>
+        <span class="section-icon">📊</span>
+    </div>
+
+
+    <!-- GRAPHIQUE PAR MEMBRE -->
+    <div class="stats-section">
+
+        <h3>Dépenses par membre</h3>
+        <p>Comparaison des montants payés et des parts dues.</p>
+
+        {% if graphiques.par_membre %}
+
+            <img
+                src="data:image/png;base64,{{ graphiques.par_membre }}"
+                alt="Graphique des dépenses par membre"
+                class="graphique-image"
+            >
+
+        {% else %}
+
+            <p>Aucune donnée disponible pour ce graphique.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- GRAPHIQUE PAR CATEGORIE -->
+    <div class="stats-section">
+
+        <h3>Dépenses par catégorie</h3>
+        <p>Comparaison des montants dépensés par catégorie.</p>
+
+        {% if graphiques.par_categorie %}
+
+            <img
+                src="data:image/png;base64,{{ graphiques.par_categorie }}"
+                alt="Graphique des dépenses par catégorie"
+                class="graphique-image"
+            >
+
+        {% else %}
+
+            <p>Aucune donnée disponible pour ce graphique.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- GRAPHIQUE CIRCULAIRE -->
+    <div class="stats-section">
+
+        <h3>Répartition des dépenses par catégorie</h3>
+        <p>Visualisation de la proportion de chaque catégorie.</p>
+
+        {% if graphiques.repartition_categories %}
+
+            <img
+                src="data:image/png;base64,{{ graphiques.repartition_categories }}"
+                alt="Diagramme circulaire des dépenses par catégorie"
+                class="graphique-image"
+            >
+
+        {% else %}
+
+            <p>Aucune donnée disponible pour ce graphique.</p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- GRAPHIQUE PAR MOIS -->
+    <div class="stats-section">
+
+        <h3>Évolution des dépenses par mois</h3>
+        <p>Suivi de l'évolution des dépenses au fil des mois.</p>
+
+        {% if graphiques.par_mois %}
+
+            <img
+                src="data:image/png;base64,{{ graphiques.par_mois }}"
+                alt="Graphique de l'évolution des dépenses par mois"
+                class="graphique-image"
+            >
+
+        {% else %}
+
+            <p>Aucune donnée disponible pour ce graphique.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- EVOLUTION MENSUELLE : TABLEAU -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Évolution mensuelle</h2>
+            <p>Détail des dépenses enregistrées chaque mois.</p>
+        </div>
+        <span class="section-icon">📈</span>
+    </div>
+
+    {% if depenses_mois %}
+
+    <div class="members-table-container">
+        <table class="members-table">
+
+            <thead>
+                <tr>
+                    <th>Mois</th>
+                    <th>Total des dépenses</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for mois, montant in depenses_mois.items() %}
+                <tr>
+                    <td><strong>{{ mois }}</strong></td>
+
+                    <td>
+                        {{ "%.3f"|format(montant / 1000) }} TND
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+
+    {% else %}
+
+    <div class="members-empty">
+        <div class="empty-icon">📈</div>
+        <h3>Aucune évolution disponible</h3>
+        <p>Ajoutez des dépenses pour afficher l'évolution mensuelle.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
