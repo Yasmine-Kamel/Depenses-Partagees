@@ -1,0 +1,174 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gestion des membres | SplitEase{% endblock %}
+
+{% block content %}
+
+<!-- EN-TÊTE DE LA PAGE -->
+<div class="page-header">
+    <div>
+        <h1>Gestion des membres</h1>
+        <p>Gérez les participants de votre groupe facilement.</p>
+    </div>
+
+    <div class="page-header-badge">
+        <span>👥</span>
+        <span>{{ membres|length }} membre(s)</span>
+    </div>
+</div>
+
+
+<!-- CARTE STATISTIQUE -->
+<div class="member-summary">
+
+    <div class="member-summary-icon">
+        👥
+    </div>
+
+    <div>
+        <p>Total des membres</p>
+        <h2>{{ membres|length }}</h2>
+        <span>Participants du groupe</span>
+    </div>
+
+</div>
+
+
+<!-- FORMULAIRE D'AJOUT -->
+<div class="member-form-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Ajouter un membre</h2>
+            <p>Ajoutez un nouveau participant à votre groupe.</p>
+        </div>
+        <span class="section-icon">＋</span>
+    </div>
+
+    <form action="{{ url_for('membres') }}"
+          method="POST"
+          class="member-form">
+
+        <div class="form-group">
+            <label for="nom">Nom du membre</label>
+
+            <input
+                type="text"
+                id="nom"
+                name="nom"
+                placeholder="Exemple : Yasmine Kamel"
+                maxlength="100"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn-add-member">
+            <span>＋</span>
+            Ajouter le membre
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- LISTE DES MEMBRES -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Liste des membres</h2>
+            <p>Consultez et gérez les membres de votre groupe.</p>
+        </div>
+    </div>
+
+
+    {% if membres %}
+
+    <div class="members-table-container">
+
+        <table class="members-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Membre</th>
+                    <th>Nom complet</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for membre in membres %}
+
+                <tr>
+
+                    <td>
+                        <span class="member-id">
+                            #{{ membre.id }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="member-avatar">
+                            {{ membre.nom[0]|upper }}
+                        </div>
+                    </td>
+
+                    <td>
+                        <strong>{{ membre.nom }}</strong>
+                    </td>
+
+                    <td>
+                        <form
+                            action="{{ url_for('supprimer_membre_route', membre_id=membre.id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Voulez-vous vraiment supprimer ce membre ?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn-delete-member"
+                                title="Supprimer le membre"
+                            >
+                                <span>🗑</span>
+                                Supprimer
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <!-- ÉTAT VIDE -->
+
+    <div class="members-empty">
+
+        <div class="empty-icon">👥</div>
+
+        <h3>Aucun membre pour le moment</h3>
+
+        <p>
+            Commencez par ajouter les participants
+            de votre groupe.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

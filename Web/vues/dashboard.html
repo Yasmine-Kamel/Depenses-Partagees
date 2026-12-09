@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | SplitEase{% endblock %}
+
+{% block content %}
+
+<section class="welcome-card">
+
+    <div class="welcome-label">ESPACE DE GESTION</div>
+
+    <h1>Bienvenue sur SplitEase !</h1>
+
+    <p>
+        Gérez et suivez facilement les dépenses de votre groupe.
+    </p>
+</section>
+
+
+<div class="section-heading">
+    <div>
+        <h2>Vue d'ensemble</h2>
+        <p>Les principaux indicateurs de votre groupe.</p>
+    </div>
+</div>
+
+
+<div class="stats-grid">
+
+    <div class="stat-card blue">
+        <div class="stat-icon">♙</div>
+        <p>Membres</p>
+        <h3>{{ nombre_membres }}</h3>
+        <span>Membres dans le groupe</span>
+    </div>
+
+    <div class="stat-card orange">
+        <div class="stat-icon">↗</div>
+        <p>Total des dépenses</p>
+        <h3>{{ "%.3f"|format(total_depenses) }} TND</h3>
+        <span>Montant total dépensé</span>
+    </div>
+
+    <div class="stat-card green">
+        <div class="stat-icon">▤</div>
+        <p>Nombre de dépenses</p>
+        <h3>{{ nombre_depenses }}</h3>
+        <span>Transactions enregistrées</span>
+    </div>
+
+    <div class="stat-card purple">
+        <div class="stat-icon">◷</div>
+        <p>Dépense moyenne</p>
+        <h3>{{ "%.3f"|format(montant_moyen) }} TND</h3>
+        <span>Moyenne par transaction</span>
+    </div>
+
+</div>
+
+
+<div class="section-heading recent-heading">
+    <div>
+        <h2>Dernières dépenses</h2>
+        <p>Consultez les transactions récentes de votre groupe.</p>
+    </div>
+
+    <a href="{{ url_for('depenses') }}" class="secondary-button">
+        Voir les dépenses
+    </a>
+</div>
+
+
+<div class="table-card">
+
+    {% if groupe.depenses %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Catégorie</th>
+                    <th>Montant</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for depense in groupe.depenses|sort(attribute='date', reverse=True) %}
+                <tr>
+                    <td>{{ depense.description }}</td>
+                    <td>{{ depense.date }}</td>
+                    <td>{{ depense.categorie }}</td>
+                    <td class="amount">
+                        {{ "%.3f"|format(depense.montant_millimes / 1000) }} TND
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">▤</div>
+            <h3>Aucune dépense enregistrée</h3>
+            <p>
+                Ajoutez une dépense pour commencer à suivre
+                les transactions de votre groupe.
+            </p>
+
+            <a href="{{ url_for('depenses') }}" class="primary-button">
+                + Ajouter une dépense
+            </a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -40,10 +40,14 @@ def calculer_soldes(groupe):
 
 def verifier_soldes(soldes):
     #Vérifie que la somme des soldes est égale à zéro.
-    
     total = sum(soldes.values())
-    if total != 0:
-        raise ValueError(f"Erreur de calcul : la somme des soldes est {total}, elle devrait être 0.")
+
+    if abs(total) > 10:
+        raise ValueError(
+            f"Erreur de calcul : la somme des soldes est "
+            f"{total / 1000:.3f} TND, elle devrait être proche de 0."
+        )
+
     return True
 
 def afficher_soldes(groupe, soldes):

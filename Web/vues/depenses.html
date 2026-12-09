@@ -1,0 +1,294 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gestion des dépenses | SplitEase{% endblock %}
+
+{% block content %}
+
+<!-- EN-TÊTE -->
+<div class="page-header">
+    <div>
+        <h1>Gestion des dépenses</h1>
+        <p>Ajoutez et gérez les dépenses de votre groupe.</p>
+    </div>
+
+    <div class="page-header-badge">
+        <span>💰</span>
+        {{ depenses|length }} dépense(s)
+    </div>
+</div>
+
+
+<!-- STATISTIQUES -->
+{% set total = namespace(value=0) %}
+
+{% for depense in depenses %}
+    {% set total.value = total.value + depense.montant_millimes %}
+{% endfor %}
+
+<div class="member-summary">
+
+    <div class="member-summary-icon">💰</div>
+
+    <div>
+        <p>Total des dépenses</p>
+
+        <h2>{{ "%.3f"|format(total.value / 1000) }} TND</h2>
+
+        <span>Montant total du groupe</span>
+    </div>
+
+</div>
+
+
+<!-- FORMULAIRE -->
+<div class="member-form-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Ajouter une dépense</h2>
+            <p>Remplissez les informations de la dépense.</p>
+        </div>
+
+        <span class="section-icon">＋</span>
+    </div>
+
+
+    <form action="{{ url_for('depenses') }}"
+          method="POST"
+          class="expense-form">
+
+        <div class="expense-form-grid">
+
+            <div class="form-group">
+                <label for="date">Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    value="{{ today }}"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="montant">Montant (TND)</label>
+
+                <input
+                    type="number"
+                    id="montant"
+                    name="montant"
+                    placeholder="Exemple : 25.500"
+                    min="0.001"
+                    step="0.001"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="payeur_id">Payé par</label>
+
+                <select id="payeur_id"
+                        name="payeur_id"
+                        required>
+
+                    <option value="">Choisir un payeur</option>
+
+                    {% for membre in membres %}
+                        <option value="{{ membre.id }}">
+                            {{ membre.nom }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+
+            <div class="form-group">
+                <label for="categorie">Catégorie</label>
+
+                <select id="categorie"
+                        name="categorie"
+                        required>
+
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Alimentation">Alimentation</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Logement">Logement</option>
+                    <option value="Loisirs">Loisirs</option>
+                    <option value="Santé">Santé</option>
+                    <option value="Autre">Autre</option>
+
+                </select>
+            </div>
+
+        </div>
+
+
+        <!-- BENEFICIAIRES -->
+        <div class="form-group beneficiaries-group">
+
+            <label>Bénéficiaires</label>
+
+            <p class="form-hint">
+                Sélectionnez les membres concernés par cette dépense.
+            </p>
+
+            <div class="beneficiaries-list">
+
+                {% for membre in membres %}
+
+                <label class="beneficiary-option">
+
+                    <input
+                        type="checkbox"
+                        name="beneficiaires_ids"
+                        value="{{ membre.id }}"
+                    >
+
+                    <span>{{ membre.nom }}</span>
+
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- DESCRIPTION -->
+        <div class="form-group description-group">
+
+            <label for="description">Description</label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="3"
+                placeholder="Ajouter une description..."
+            ></textarea>
+
+        </div>
+
+
+        <button type="submit" class="btn-add-member">
+            ＋ Ajouter la dépense
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- LISTE DES DEPENSES -->
+<div class="members-list-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Historique des dépenses</h2>
+            <p>Consultez toutes les dépenses du groupe.</p>
+        </div>
+    </div>
+
+
+    {% if depenses %}
+
+    <div class="members-table-container">
+
+        <table class="members-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Catégorie</th>
+                    <th>Payeur</th>
+                    <th>Montant</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for depense in depenses %}
+
+                <tr>
+
+                    <td>#{{ depense.id }}</td>
+
+                    <td>
+                        {{ depense.date.strftime('%d/%m/%Y') }}
+                    </td>
+
+                    <td>
+                        {{ depense.description or "—" }}
+                    </td>
+
+                    <td>{{ depense.categorie }}</td>
+
+                    <td>
+                        {% for membre in membres %}
+                            {% if membre.id == depense.payeur_id %}
+                                {{ membre.nom }}
+                            {% endif %}
+                        {% endfor %}
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ "%.3f"|format(depense.montant_millimes / 1000) }}
+                            TND
+                        </strong>
+                    </td>
+
+                    <td>
+
+                        <form
+                            action="{{ url_for('supprimer_depense_route', depense_id=depense.id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Voulez-vous vraiment supprimer cette dépense ?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="btn-delete-member"
+                            >
+                                🗑 Supprimer
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="members-empty">
+
+        <div class="empty-icon">💰</div>
+
+        <h3>Aucune dépense enregistrée</h3>
+
+        <p>Ajoutez votre première dépense pour commencer.</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
