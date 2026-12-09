@@ -30,7 +30,12 @@
             >
               <span>▦</span> Dashboard
             </a>
-
+            <a
+              href="{{ url_for('page_groupe') }}"
+              class="{% if request.endpoint == 'page_groupe' %}active{% endif %}"
+          >
+              <span>👥</span> Gestion du groupe
+          </a>
             <a
               href="{{ url_for('membres') }}"
               class="{% if request.endpoint == 'membres' %}active{% endif %}"

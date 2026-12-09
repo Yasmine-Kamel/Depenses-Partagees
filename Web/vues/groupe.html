@@ -1,0 +1,151 @@
+
+{% extends "base.html" %}
+
+{% block title %}Gestion du groupe | SplitEase{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>Gestion du groupe</h1>
+        <p>Créez et gérez votre espace de dépenses partagées.</p>
+    </div>
+
+    <div class="page-header-badge">
+        <span>👥</span>
+        <span>Mon groupe</span>
+    </div>
+</div>
+
+
+{% if groupe %}
+
+<div class="member-form-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Groupe actuel</h2>
+            <p>Votre groupe est enregistré dans SplitEase.</p>
+        </div>
+
+        <span class="section-icon">✓</span>
+    </div>
+
+    <div class="form-group">
+        <label>Nom du groupe</label>
+        <input
+            type="text"
+            value="{{ groupe.nom }}"
+            readonly
+        >
+    </div>
+
+    <p>
+        <strong>{{ groupe.membres|length }}</strong>
+        membre(s) et
+        <strong>{{ groupe.depenses|length }}</strong>
+        dépense(s) enregistrés.
+    </p>
+
+</div>
+
+<div class="member-form-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Créer un autre groupe</h2>
+            <p>
+                Attention : cette opération remplacera le groupe
+                actuel et ses données.
+            </p>
+        </div>
+
+        <span class="section-icon">＋</span>
+    </div>
+
+    <form
+        action="{{ url_for('page_groupe') }}"
+        method="POST"
+        class="member-form"
+    >
+
+        <div class="form-group">
+            <label for="nom">Nouveau nom du groupe</label>
+
+            <input
+                type="text"
+                id="nom"
+                name="nom"
+                placeholder="Exemple : Voyage à Paris"
+                maxlength="100"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label>
+                <input
+                    type="checkbox"
+                    name="confirmer_remplacement"
+                    value="oui"
+                    required
+                >
+                Je confirme le remplacement du groupe actuel
+                et la suppression de ses anciennes données.
+            </label>
+        </div>
+
+        <button type="submit" class="btn-add-member">
+            Créer le nouveau groupe
+        </button>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<div class="member-form-card">
+
+    <div class="section-heading">
+        <div>
+            <h2>Créer votre groupe</h2>
+            <p>
+                Commencez par donner un nom à votre groupe.
+            </p>
+        </div>
+
+        <span class="section-icon">＋</span>
+    </div>
+
+    <form
+        action="{{ url_for('page_groupe') }}"
+        method="POST"
+        class="member-form"
+    >
+
+        <div class="form-group">
+            <label for="nom">Nom du groupe</label>
+
+            <input
+                type="text"
+                id="nom"
+                name="nom"
+                placeholder="Exemple : Colocation, Voyage..."
+                maxlength="100"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn-add-member">
+            <span>＋</span>
+            Créer mon groupe
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

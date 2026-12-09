@@ -3,13 +3,22 @@ import sys
 from pathlib import Path
 from datetime import date
 
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import (
+    Flask,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    flash
+)
+from Services.gestion_groupe import creer_groupe
 
 from Services.gestion_membres import (
     ajouter_membre,
     supprimer_membre,
     lister_membres
 )
+
 from Services.gestion_depenses import (
     ajouter_depense,
     modifier_depense,
@@ -17,7 +26,10 @@ from Services.gestion_depenses import (
     lister_depenses
 )
 
-
+from Persistence.sauvegarde import (
+    sauvegarder_groupe,
+    charger_groupe
+)
 
 #CONFIGURATION DES CHEMINS
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -30,13 +42,61 @@ app = Flask(
     static_folder="ressources",
     static_url_path="/ressources"
 )
-
 app.secret_key = "SplitEase_cle_secrete_2026"
 
-from Models.groupe import Groupe
-groupe = Groupe("Voyage")
+## CHARGEMENT DU GROUPE
+try:   
+    groupe = charger_groupe()
+except FileNotFoundError:
+    groupe = None
 
-#routes de l'application
+@app.before_request
+def verifier_groupe():
+    # Sans groupe, l'utilisateur doit d'abord en créer un.
+    if groupe is None:
+        routes_autorisees = ["page_groupe", "static"]
+        if request.endpoint not in routes_autorisees:
+            return redirect(url_for("page_groupe"))
+
+@app.route("/groupe", methods=["GET", "POST"])
+def page_groupe():
+    global groupe
+    if request.method == "POST":
+        nom = request.form.get("nom", "")
+        # Si un groupe existe déjà, demander confirmation
+        # avant de remplacer ses données.
+        if groupe is not None:
+            confirmation = request.form.get("confirmer_remplacement")
+            if confirmation != "oui":
+                flash(
+                    "Confirme le remplacement du groupe actuel."
+                )
+                return redirect(url_for("page_groupe"))
+
+        try:
+            nouveau_groupe = creer_groupe(nom)
+            # Remplacer le groupe courant
+            groupe = nouveau_groupe
+            # Sauvegarder immédiatement le nouveau groupe
+            sauvegarder_groupe(groupe)
+            flash(
+                f"Le groupe « {groupe.nom} » a été créé avec succès.",
+                "success"
+            )
+            return redirect(url_for("dashboard"))
+        except ValueError as e:
+            flash(str(e), "error")
+        except OSError as e:
+            flash(
+                f"Erreur lors de la sauvegarde : {e}",
+                "error"
+            )
+    return render_template(
+        "groupe.html",
+        groupe=groupe
+    )
+
+
 @app.route("/")
 def dashboard():
     nombre_membres = len(groupe.membres)
@@ -60,22 +120,17 @@ def dashboard():
         montant_moyen=montant_moyen
     )
 
+
 # GESTION DES MEMBRES
 @app.route("/membres", methods=["GET", "POST"])
 def membres():
-
     if request.method == "POST":
-
         nom = request.form.get("nom", "")
-
         try:
             nouveau_membre = ajouter_membre(groupe, nom)
 
             flash(
-                f"Le membre {nouveau_membre.nom} a été ajouté avec succès.",
-                "success"
-            )
-
+                f"Le membre {nouveau_membre.nom} a été ajouté avec succès.")
         except ValueError as e:
             flash(str(e), "error")
 
@@ -87,6 +142,8 @@ def membres():
         "membres.html",
         membres=liste_membres
     )
+    
+    
 @app.route("/membres/supprimer/<int:membre_id>", methods=["POST"])
 def supprimer_membre_route(membre_id):
 

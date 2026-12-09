@@ -1,26 +1,33 @@
 
-# ============================================
-# SAUVEGARDE.PY
-# Sauvegarde et chargement des groupes
-# ============================================
+# Persistence/sauvegarde.py
 
 import json
-import os
+from pathlib import Path
+from datetime import date
 
 from Models.groupe import Groupe
 from Models.membre import Membre
 from Models.depence import Depense
-from datetime import date
 
+# Chemin absolu vers le dossier principal du projet
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+# Fichier utilisé pour sauvegarder le groupe
+CHEMIN_DEFAUT = ROOT_DIR / "Data" / "groupe.json"
 
 # ============================================
 # 1. SAUVEGARDER UN GROUPE
 # ============================================
 
-def sauvegarder_groupe(groupe, chemin="Data/groupe.json"):
+def sauvegarder_groupe(groupe, chemin=None):
     """
-    Sauvegarde les informations d'un groupe dans un fichier JSON.
+    Sauvegarde un groupe, ses membres et ses dépenses
+    dans un fichier JSON.
     """
+    if chemin is None:
+        chemin = CHEMIN_DEFAUT
+    else:
+        chemin = Path(chemin)
 
     donnees = {
         "nom": groupe.nom,
@@ -47,38 +54,56 @@ def sauvegarder_groupe(groupe, chemin="Data/groupe.json"):
         ]
     }
 
-    # Créer le dossier si nécessaire
-    os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    # Créer automatiquement le dossier parent s'il n'existe pas
+    chemin.parent.mkdir(parents=True, exist_ok=True)
 
     # Écrire les données dans le fichier JSON
-    with open(chemin, "w", encoding="utf-8") as fichier:
-        json.dump(donnees, fichier, indent=4, ensure_ascii=False)
-
-    print(f"Groupe sauvegardé avec succès dans : {chemin}")
+    with chemin.open("w", encoding="utf-8") as fichier:
+        json.dump(
+            donnees,
+            fichier,
+            indent=4,
+            ensure_ascii=False
+        )
 
 
 # ============================================
 # 2. CHARGER UN GROUPE
 # ============================================
 
-def charger_groupe(chemin="Data/groupe.json"):
+def charger_groupe(chemin=None):
     """
-    Charge les informations d'un groupe depuis un fichier JSON.
+    Charge un groupe depuis un fichier JSON.
+
+    Reconstitue :
+    - L'objet Groupe
+    - La liste des membres
+    - La liste des dépenses
+
+    Retourne un objet Groupe.
+    Déclenche FileNotFoundError si le fichier n'existe pas.
     """
 
-    if not os.path.exists(chemin):
+    if chemin is None:
+        chemin = CHEMIN_DEFAUT
+    else:
+        chemin = Path(chemin)
+
+    if not chemin.exists():
         raise FileNotFoundError(
             f"Le fichier {chemin} n'existe pas."
         )
 
-    with open(chemin, "r", encoding="utf-8") as fichier:
+    # Lire les données JSON
+    with chemin.open("r", encoding="utf-8") as fichier:
         donnees = json.load(fichier)
 
     # Recréer le groupe
     groupe = Groupe(donnees["nom"])
 
     # Recréer les membres
-    for membre_data in donnees["membres"]:
+    for membre_data in donnees.get("membres", []):
+
         membre = Membre(
             membre_data["id"],
             membre_data["nom"]
@@ -87,7 +112,8 @@ def charger_groupe(chemin="Data/groupe.json"):
         groupe.membres.append(membre)
 
     # Recréer les dépenses
-    for depense_data in donnees["depenses"]:
+    for depense_data in donnees.get("depenses", []):
+
         depense = Depense(
             depense_data["id"],
             date.fromisoformat(depense_data["date"]),
@@ -99,7 +125,5 @@ def charger_groupe(chemin="Data/groupe.json"):
         )
 
         groupe.depenses.append(depense)
-
-    print(f"Groupe chargé avec succès depuis : {chemin}")
 
     return groupe
