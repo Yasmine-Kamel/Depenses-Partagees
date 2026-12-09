@@ -32,6 +32,30 @@ from Services.calcul_soldes import (
     afficher_soldes
 )
 
+from Analytics.statistiques import (
+    calculer_total_depenses,
+    calculer_depenses_par_membre,
+    calculer_depenses_par_categorie,
+    calculer_pourcentage_categories,
+    calculer_depenses_par_mois,
+    calculer_moyenne_depenses
+)
+
+from Analytics.graphiques import afficher_tous_les_graphiques
+
+from Exports.exportation import (
+    exporter_bilan_csv,
+    exporter_bilan_txt
+)
+from Persistence.sauvegarde import (
+    sauvegarder_groupe,
+    charger_groupe
+)
+
+
+# ============================================
+# FONCTIONS D'AFFICHAGE
+# ============================================
 
 def afficher_titre(titre):
     print("\n" + "=" * 50)
@@ -47,6 +71,10 @@ def afficher_membres(groupe):
 
 
 def afficher_depenses(depenses):
+    if not depenses:
+        print("Aucune dépense trouvée.")
+        return
+
     for depense in depenses:
         print(
             f"ID : {depense.id} | "
@@ -57,15 +85,29 @@ def afficher_depenses(depenses):
         )
 
 
+# ============================================
+# PROGRAMME PRINCIPAL
+# ============================================
+
 def main():
+
+    # ========================================
+    # 1. CREATION DU GROUPE
+    # ========================================
+
+    afficher_titre("CREATION DU GROUPE")
+
     groupe = Groupe("Voyage")
+
     ali = ajouter_membre(groupe, "Ali")
     sara = ajouter_membre(groupe, "Sara")
     omar = ajouter_membre(groupe, "Omar")
 
     afficher_membres(groupe)
+
+
     # ========================================
-    # 3. AJOUT DES DEPENSES
+    # 2. AJOUT DES DEPENSES
     # ========================================
 
     afficher_titre("AJOUT DES DEPENSES")
@@ -102,6 +144,11 @@ def main():
 
     afficher_depenses(lister_depenses(groupe))
 
+
+    # ========================================
+    # 3. MODIFICATION D'UNE DEPENSE
+    # ========================================
+
     afficher_titre("MODIFICATION D'UNE DEPENSE")
 
     modifier_depense(
@@ -116,10 +163,10 @@ def main():
 
 
     # ========================================
-    # 5. SUPPRESSION D'UNE DEPENSE
+    # 4. SUPPRESSION D'UNE DEPENSE
     # ========================================
 
-    afficher_titre("TEST DE SUPPRESSION D'UNE DEPENSE")
+    afficher_titre("SUPPRESSION D'UNE DEPENSE")
 
     # Création d'une dépense temporaire
     depense_temp = ajouter_depense(
@@ -132,17 +179,16 @@ def main():
         "Dépense temporaire"
     )
 
-    # Suppression de cette dépense
+    # Suppression de la dépense temporaire
     supprimer_depense(groupe, depense_temp.id)
 
     print("Dépense temporaire supprimée avec succès.")
 
-    # Les trois dépenses principales sont conservées
     afficher_depenses(lister_depenses(groupe))
 
 
     # ========================================
-    # 6. TRI DES DEPENSES
+    # 5. TRI DES DEPENSES PAR DATE
     # ========================================
 
     afficher_titre("TRI DES DEPENSES PAR DATE")
@@ -157,7 +203,7 @@ def main():
 
 
     # ========================================
-    # 7. FILTRAGE PAR CATEGORIE
+    # 6. FILTRAGE PAR CATEGORIE
     # ========================================
 
     afficher_titre("FILTRAGE PAR CATEGORIE : TRANSPORT")
@@ -170,7 +216,7 @@ def main():
 
 
     # ========================================
-    # 8. FILTRAGE PAR MEMBRE
+    # 7. FILTRAGE PAR MEMBRE
     # ========================================
 
     afficher_titre("DEPENSES CONCERNEES PAR ALI")
@@ -183,7 +229,7 @@ def main():
 
 
     # ========================================
-    # 9. FILTRAGE PAR PERIODE
+    # 8. FILTRAGE PAR PERIODE
     # ========================================
 
     afficher_titre("DEPENSES DU 1 AU 7 DECEMBRE")
@@ -199,7 +245,7 @@ def main():
 
 
     # ========================================
-    # 10. CALCUL DES SOLDES
+    # 9. CALCUL DES SOLDES
     # ========================================
 
     afficher_titre("CALCUL DES SOLDES")
@@ -210,7 +256,7 @@ def main():
 
 
     # ========================================
-    # 11. VERIFICATION DES SOLDES
+    # 10. VERIFICATION DES SOLDES
     # ========================================
 
     afficher_titre("VERIFICATION DES SOLDES")
@@ -218,8 +264,72 @@ def main():
     if verifier_soldes(soldes):
         print("Les soldes sont corrects.")
         print("La somme des soldes est égale à zéro.")
+    else:
+        print("Erreur : les soldes ne sont pas équilibrés.")
 
-    print("\nTEST GLOBAL TERMINE AVEC SUCCES.")
+
+    # ========================================
+    # 11. STATISTIQUES GENERALES
+    # ========================================
+
+    afficher_titre("STATISTIQUES GENERALES")
+
+    total = calculer_total_depenses(groupe)
+
+    print(f"Total des dépenses : {total / 1000:.3f} TND")
+
+    print(f"Nombre de dépenses : {len(lister_depenses(groupe))}")
+
+    print("\nDépenses par membre :")
+    print(calculer_depenses_par_membre(groupe))
+
+    print("\nDépenses par catégorie :")
+    print(calculer_depenses_par_categorie(groupe))
+
+    print("\nPourcentage par catégorie :")
+    print(calculer_pourcentage_categories(groupe))
+
+    print("\nDépenses par mois :")
+    print(calculer_depenses_par_mois(groupe))
+
+    moyenne = calculer_moyenne_depenses(groupe)
+
+    print(f"\nMoyenne des dépenses : {moyenne / 1000:.3f} TND")
+
+
+    # ========================================
+    # 12. GRAPHIQUES
+    # ========================================
+
+    afficher_titre("VISUALISATION GRAPHIQUE")
+
+    afficher_tous_les_graphiques(groupe)
+
+    # ========================================
+    # 13. EXPORTATION DU BILAN
+    # ========================================
+
+    afficher_titre("EXPORTATION DU BILAN")
+
+    exporter_bilan_csv(groupe)
+    exporter_bilan_txt(groupe)
+
+    # ========================================
+    # 14. SAUVEGARDE DU GROUPE
+    # ========================================
+
+    afficher_titre("SAUVEGARDE DU GROUPE")
+
+    sauvegarder_groupe(groupe)
+
+
+    # ========================================
+    # FIN DU TEST GLOBAL
+    # ========================================
+
+    afficher_titre("FIN DU TEST GLOBAL")
+
+    print("Tous les tests ont été exécutés.")
 
 
 # ============================================
