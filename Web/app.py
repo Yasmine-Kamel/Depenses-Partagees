@@ -371,7 +371,7 @@ def modifier_depense_route(depense_id):
 
             categorie = request.form.get("categorie")
             description = request.form.get("description", "")
-
+            reglee = request.form.get("reglee") == "true"
             modifier_depense(
                 groupe,
                 depense_id,
@@ -380,7 +380,8 @@ def modifier_depense_route(depense_id):
                 payeur_id=payeur_id,
                 beneficiaires_ids=beneficiaires_ids,
                 categorie=categorie,
-                description=description
+                description=description,
+                reglee=reglee
             )
 
             sauvegarder_groupe(groupe)

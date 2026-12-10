@@ -30,7 +30,8 @@
                 3
             ],
             "categorie": "Transport",
-            "description": "Taxi - trajet aéroport"
+            "description": "Taxi - trajet aéroport",
+            "reglee": false
         },
         {
             "id": 2,
@@ -42,7 +43,8 @@
                 2
             ],
             "categorie": "Restaurant",
-            "description": "Déjeuner"
+            "description": "Déjeuner",
+            "reglee": false
         },
         {
             "id": 3,
@@ -55,7 +57,8 @@
                 3
             ],
             "categorie": "Transport",
-            "description": "Train"
+            "description": "Train",
+            "reglee": false
         }
     ]
 }

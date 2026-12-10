@@ -42,7 +42,7 @@
             ],
             "categorie": "Transport",
             "description": "Carburant pour le trajet",
-            "reglee": false
+            "reglee": true
         },
         {
             "id": 2,
@@ -161,7 +161,7 @@
             ],
             "categorie": "Hébergement",
             "description": "Deuxième nuit à l'hôtel",
-            "reglee": false
+            "reglee": true
         },
         {
             "id": 9,

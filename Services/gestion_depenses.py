@@ -82,7 +82,8 @@ def ajouter_depense(
         payeur_id,
         beneficiaires_ids,
         categorie.strip(),
-        description.strip()
+        description.strip(),
+        reglee=False
     )
     groupe.depenses.append(nouvelle_depense)
     return nouvelle_depense
@@ -144,7 +145,12 @@ def modifier_depense(groupe, depense_id, **modifications):#utilise (Kwargs) des 
 
     if "categorie" in modifications:
         nouvelle_categorie = modifications["categorie"]
+    if "reglee" in modifications:
+        nouvelle_reglee = modifications["reglee"]
 
+    if not isinstance(nouvelle_reglee, bool):
+        raise ValueError("Statut de règlement invalide.")
+    
     if not isinstance(nouvelle_categorie, str) or not nouvelle_categorie.strip():
         raise ValueError("La catégorie est obligatoire.")
     if "description" in modifications:
@@ -158,6 +164,7 @@ def modifier_depense(groupe, depense_id, **modifications):#utilise (Kwargs) des 
     depense.beneficiaires_ids = nouveaux_beneficiaires
     depense.categorie = nouvelle_categorie.strip()
     depense.description = nouvelle_description.strip()
+    depense.reglee = nouvelle_reglee
     return depense
 
 
