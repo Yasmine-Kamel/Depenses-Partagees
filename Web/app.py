@@ -3,20 +3,10 @@ import sys
 from pathlib import Path
 from datetime import date
 
-
-# ============================================
-# 1. CONFIGURATION DES CHEMINS
-# ============================================
-
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
-
-
-# ============================================
-# 2. IMPORTATION DES BIBLIOTHÈQUES
-# ============================================
 
 from flask import (
     Flask,
@@ -38,8 +28,10 @@ from Services.gestion_membres import (
 
 from Services.gestion_depenses import (
     ajouter_depense,
+    modifier_depense,
     supprimer_depense,
-    lister_depenses
+    lister_depenses,
+    trier_depenses
 )
 
 from Persistence.sauvegarde import (
@@ -78,9 +70,6 @@ from Exports.exportation import (
     exporter_bilan_txt
 )
 
-# ============================================
-# 3. CONFIGURATION DE FLASK
-# ============================================
 
 app = Flask(
     __name__,
@@ -292,13 +281,13 @@ def supprimer_membre_route(membre_id):
 # 9. GESTION DES DÉPENSES
 # ============================================
 
+
 @app.route("/depenses", methods=["GET", "POST"])
 def depenses():
 
     if request.method == "POST":
 
         try:
-
             date_depense = request.form.get("date")
             montant = request.form.get("montant")
 
@@ -312,7 +301,7 @@ def depenses():
             categorie = request.form.get("categorie")
             description = request.form.get("description", "")
 
-            nouvelle_depense = ajouter_depense(
+            ajouter_depense(
                 groupe,
                 date_depense,
                 montant,
@@ -322,32 +311,98 @@ def depenses():
                 description
             )
 
-            # Sauvegarder après l'ajout.
             sauvegarder_groupe(groupe)
 
-            flash(
-                "La dépense a été ajoutée avec succès.",
-                "success"
-            )
+            flash("La dépense a été ajoutée avec succès.", "success")
 
         except (ValueError, TypeError) as e:
-
             flash(str(e), "error")
 
         except OSError as e:
-
-            flash(
-                f"Erreur lors de la sauvegarde : {e}",
-                "error"
-            )
+            flash(f"Erreur lors de la sauvegarde : {e}", "error")
 
         return redirect(url_for("depenses"))
+
+    # Récupérer les paramètres de tri
+    critere = request.args.get("critere", "date")
+    ordre = request.args.get("ordre", "decroissant")
+    try:
+        liste = trier_depenses(groupe, critere, ordre)
+
+    except ValueError as e:
+        flash(str(e), "error")
+        critere = "date"
+        ordre = "decroissant"
+        liste = lister_depenses(groupe)
+
+    return render_template(
+        "depenses.html",
+        depenses=liste,
+        membres=lister_membres(groupe),
+        today=date.today().isoformat(),
+        edit_depense=None,
+        critere=critere,
+        ordre=ordre
+    )
+
+@app.route("/depenses/modifier/<int:depense_id>", methods=["GET", "POST"])
+def modifier_depense_route(depense_id):
+
+    # Rechercher la dépense à modifier
+    depense = next(
+        (d for d in groupe.depenses if d.id == depense_id),
+        None
+    )
+    if depense is None:
+        flash("Dépense introuvable.", "error")
+        return redirect(url_for("depenses"))
+
+    if request.method == "POST":
+        try:
+            date_depense = request.form.get("date")
+            montant = request.form.get("montant")
+
+            payeur_id = int(request.form.get("payeur_id"))
+
+            beneficiaires_ids = [
+                int(membre_id)
+                for membre_id in request.form.getlist("beneficiaires_ids")
+            ]
+
+            categorie = request.form.get("categorie")
+            description = request.form.get("description", "")
+
+            modifier_depense(
+                groupe,
+                depense_id,
+                date_depense=date_depense,
+                montant=montant,
+                payeur_id=payeur_id,
+                beneficiaires_ids=beneficiaires_ids,
+                categorie=categorie,
+                description=description
+            )
+
+            sauvegarder_groupe(groupe)
+
+            flash("La dépense a été modifiée avec succès.", "success")
+
+            return redirect(url_for("depenses"))
+
+        except (ValueError, TypeError) as e:
+            flash(str(e), "error")
+
+        except OSError as e:
+            flash(f"Erreur lors de la sauvegarde : {e}", "error")
 
     return render_template(
         "depenses.html",
         depenses=lister_depenses(groupe),
         membres=lister_membres(groupe),
-        today=date.today().isoformat()
+        today=date.today().isoformat(),
+        edit_depense=depense,
+        critere="date",
+        ordre="decroissant"
     )
 
 
@@ -467,39 +522,67 @@ def filtres():
     )
 
 
-# ============================================
-# 11. CALCUL DES SOLDES ET RÈGLEMENTS
-# ============================================
-
 @app.route("/soldes")
 def soldes():
 
-    # Récupérer les membres du groupe.
     membres = groupe.membres
 
-    # Calculer les soldes de chaque membre.
+    # Calculer et vérifier les soldes
     soldes_calcules = calculer_soldes(groupe)
-
-    # Vérifier que la somme des soldes est égale à zéro.
     verifier_soldes(soldes_calcules)
 
-    # Calculer les virements nécessaires.
+    # Calculer les virements
     virements = regler(soldes_calcules)
 
-    # Créer un dictionnaire pour retrouver les noms.
+    # Dictionnaire des noms des membres
     noms_membres = {
         membre.id: membre.nom
         for membre in membres
     }
+
+    # Identifier le plus grand débiteur
+    debiteurs = {
+        membre_id: solde
+        for membre_id, solde in soldes_calcules.items()
+        if solde < 0
+    }
+
+    plus_grand_debiteur = None
+
+    if debiteurs:
+        debiteur_id = min(debiteurs, key=debiteurs.get)
+
+        plus_grand_debiteur = {
+            "nom": noms_membres[debiteur_id],
+            "montant": abs(debiteurs[debiteur_id])
+        }
+
+    # Identifier le plus grand créditeur
+    crediteurs = {
+        membre_id: solde
+        for membre_id, solde in soldes_calcules.items()
+        if solde > 0
+    }
+
+    plus_grand_crediteur = None
+
+    if crediteurs:
+        crediteur_id = max(crediteurs, key=crediteurs.get)
+
+        plus_grand_crediteur = {
+            "nom": noms_membres[crediteur_id],
+            "montant": crediteurs[crediteur_id]
+        }
 
     return render_template(
         "soldes.html",
         membres=membres,
         soldes=soldes_calcules,
         virements=virements,
-        noms_membres=noms_membres
+        noms_membres=noms_membres,
+        plus_grand_debiteur=plus_grand_debiteur,
+        plus_grand_crediteur=plus_grand_crediteur
     )
-
 
 # ============================================
 # 12. STATISTIQUES ET GRAPHIQUES

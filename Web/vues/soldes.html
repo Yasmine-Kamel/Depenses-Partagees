@@ -104,6 +104,80 @@
 
 </div>
 
+<!-- RESUME DES PLUS GRANDS SOLDES -->
+
+<div class="section-heading">
+    <div>
+        <h2>Résumé des remboursements</h2>
+        <p>Les membres ayant les montants les plus importants à payer et à recevoir.</p>
+    </div>
+</div>
+
+<div class="settlement-summary">
+
+    <!-- PLUS GRAND DEBITEUR -->
+
+    <div class="settlement-card debtor-card">
+
+        <div class="settlement-icon">↓</div>
+
+        <div class="settlement-info">
+            <p>Plus grand débiteur</p>
+
+            {% if plus_grand_debiteur %}
+
+                <h3>{{ plus_grand_debiteur.nom }}</h3>
+
+                <strong>
+                    {{ "%.3f"|format(plus_grand_debiteur.montant / 1000) }}
+                    TND
+                </strong>
+
+                <span>Montant à payer</span>
+
+            {% else %}
+
+                <h3>Aucun débiteur</h3>
+                <span>Aucune dette à régler</span>
+
+            {% endif %}
+        </div>
+
+    </div>
+
+
+    <!-- PLUS GRAND CREDITEUR -->
+
+    <div class="settlement-card creditor-card">
+
+        <div class="settlement-icon">↑</div>
+
+        <div class="settlement-info">
+            <p>Plus grand créditeur</p>
+
+            {% if plus_grand_crediteur %}
+
+                <h3>{{ plus_grand_crediteur.nom }}</h3>
+
+                <strong>
+                    {{ "%.3f"|format(plus_grand_crediteur.montant / 1000) }}
+                    TND
+                </strong>
+
+                <span>Montant à recevoir</span>
+
+            {% else %}
+
+                <h3>Aucun créditeur</h3>
+                <span>Aucun remboursement à recevoir</span>
+
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+
 
 <!-- SECTION DES VIREMENTS -->
 <div class="members-list-card">

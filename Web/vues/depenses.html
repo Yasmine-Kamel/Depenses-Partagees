@@ -18,12 +18,11 @@
     </div>
 </div>
 
-
 <!-- STATISTIQUES -->
 {% set total = namespace(value=0) %}
 
 {% for depense in depenses %}
-    {% set total.value = total.value + depense.montant_millimes %}
+{% set total.value = total.value + depense.montant_millimes %}
 {% endfor %}
 
 <div class="member-summary">
@@ -40,26 +39,33 @@
 
 </div>
 
-
-<!-- FORMULAIRE -->
+<!-- FORMULAIRE D'AJOUT / MODIFICATION -->
 <div class="member-form-card">
 
     <div class="section-heading">
         <div>
+            {% if edit_depense %}
+            <h2>Modifier une dépense</h2>
+            <p>Modifiez les informations de cette dépense.</p>
+            {% else %}
             <h2>Ajouter une dépense</h2>
             <p>Remplissez les informations de la dépense.</p>
+            {% endif %}
         </div>
 
-        <span class="section-icon">＋</span>
+        <span class="section-icon">
+            {% if edit_depense %}✏️{% else %}＋{% endif %}
+        </span>
     </div>
 
-
-    <form action="{{ url_for('depenses') }}"
-          method="POST"
-          class="expense-form">
+    <form
+        action="{% if edit_depense %}{{ url_for('modifier_depense_route', depense_id=edit_depense.id) }}{% else %}{{ url_for('depenses') }}{% endif %}"
+        method="POST"
+        class="expense-form">
 
         <div class="expense-form-grid">
 
+            <!-- DATE -->
             <div class="form-group">
                 <label for="date">Date</label>
 
@@ -67,12 +73,11 @@
                     type="date"
                     id="date"
                     name="date"
-                    value="{{ today }}"
-                    required
-                >
+                    value="{{ edit_depense.date.isoformat() if edit_depense else today }}"
+                    required>
             </div>
 
-
+            <!-- MONTANT -->
             <div class="form-group">
                 <label for="montant">Montant (TND)</label>
 
@@ -83,58 +88,67 @@
                     placeholder="Exemple : 25.500"
                     min="0.001"
                     step="0.001"
-                    required
-                >
+                    value="{{ '%.3f'|format(edit_depense.montant_millimes / 1000) if edit_depense else '' }}"
+                    required>
             </div>
 
-
+            <!-- PAYEUR -->
             <div class="form-group">
                 <label for="payeur_id">Payé par</label>
 
-                <select id="payeur_id"
-                        name="payeur_id"
-                        required>
+                <select id="payeur_id" name="payeur_id" required>
 
-                    <option value="">Choisir un payeur</option>
+                    <option value>Choisir un payeur</option>
 
                     {% for membre in membres %}
-                        <option value="{{ membre.id }}">
-                            {{ membre.nom }}
-                        </option>
+                    <option
+                        value="{{ membre.id }}"
+                        {% if edit_depense and edit_depense.payeur_id ==
+                        membre.id %}selected{% endif %}>
+                        {{ membre.nom }}
+                    </option>
                     {% endfor %}
 
                 </select>
             </div>
 
-
+            <!-- CATÉGORIE -->
             <div class="form-group">
                 <label for="categorie">Catégorie</label>
 
-                <select id="categorie"
-                        name="categorie"
-                        required>
+                <select id="categorie" name="categorie" required>
 
-                    <option value="">Choisir une catégorie</option>
-                    <option value="Alimentation">Alimentation</option>
-                    <option value="Transport">Transport</option>
-                    <option value="Logement">Logement</option>
-                    <option value="Loisirs">Loisirs</option>
-                    <option value="Santé">Santé</option>
-                    <option value="Autre">Autre</option>
+                    <option value>Choisir une catégorie</option>
+
+                    {% for cat in [
+                    "Alimentation",
+                    "Transport",
+                    "Logement",
+                    "Loisirs",
+                    "Santé",
+                    "Autre"
+                    ] %}
+                    <option
+                        value="{{ cat }}"
+                        {% if edit_depense and edit_depense.categorie == cat
+                        %}selected{% endif %}>
+                        {{ cat }}
+                    </option>
+                    {% endfor %}
 
                 </select>
             </div>
 
         </div>
 
-
-        <!-- BENEFICIAIRES -->
+        <!-- BÉNÉFICIAIRES -->
         <div class="form-group beneficiaries-group">
 
             <label>Bénéficiaires</label>
 
             <p class="form-hint">
-                Sélectionnez les membres concernés par cette dépense.
+                Tous les membres sont sélectionnés par défaut.
+                Décochez les membres qui ne sont pas concernés.
             </p>
 
             <div class="beneficiaries-list">
@@ -147,7 +161,12 @@
                         type="checkbox"
                         name="beneficiaires_ids"
                         value="{{ membre.id }}"
-                    >
+                        {% if edit_depense %}
+                        {% if membre.id in edit_depense.beneficiaires_ids
+                        %}checked{% endif %}
+                        {% else %}
+                        checked
+                        {% endif %}>
 
                     <span>{{ membre.nom }}</span>
 
@@ -159,7 +178,6 @@
 
         </div>
 
-
         <!-- DESCRIPTION -->
         <div class="form-group description-group">
 
@@ -169,20 +187,32 @@
                 id="description"
                 name="description"
                 rows="3"
-                placeholder="Ajouter une description..."
-            ></textarea>
+                placeholder="Ajouter une description...">{{ edit_depense.description if edit_depense else '' }}</textarea>
 
         </div>
 
+        <!-- BOUTONS -->
+        <div class="expense-form-actions">
 
-        <button type="submit" class="btn-add-member">
-            ＋ Ajouter la dépense
-        </button>
+            <button type="submit" class="btn-add-member">
+                {% if edit_depense %}
+                Enregistrer les modifications
+                {% else %}
+                ＋ Ajouter la dépense
+                {% endif %}
+            </button>
+
+            {% if edit_depense %}
+            <a href="{{ url_for('depenses') }}" class="btn-delete-member">
+                Annuler
+            </a>
+            {% endif %}
+
+        </div>
 
     </form>
 
 </div>
-
 
 <!-- LISTE DES DEPENSES -->
 <div class="members-list-card">
@@ -194,6 +224,47 @@
         </div>
     </div>
 
+    <!-- CONTROLES DE TRI -->
+    <form action="{{ url_for('depenses') }}" method="GET"
+        class="expense-sort-form">
+
+        <div class="form-group">
+            <label for="critere">Trier par</label>
+
+            <select name="critere" id="critere">
+                <option value="date" {% if critere == "date" %}selected{% endif
+                    %}>
+                    Date
+                </option>
+
+                <option value="montant" {% if critere == "montant" %}selected{%
+                    endif %}>
+                    Montant
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="ordre">Ordre</label>
+
+            <select name="ordre" id="ordre">
+                <option value="croissant" {% if ordre == "croissant"
+                    %}selected{% endif %}>
+                    Croissant
+                </option>
+
+                <option value="decroissant" {% if ordre == "decroissant"
+                    %}selected{% endif %}>
+                    Décroissant
+                </option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-add-member">
+            Appliquer le tri
+        </button>
+
+    </form>
 
     {% if depenses %}
 
@@ -233,9 +304,9 @@
 
                     <td>
                         {% for membre in membres %}
-                            {% if membre.id == depense.payeur_id %}
-                                {{ membre.nom }}
-                            {% endif %}
+                        {% if membre.id == depense.payeur_id %}
+                        {{ membre.nom }}
+                        {% endif %}
                         {% endfor %}
                     </td>
 
@@ -248,20 +319,22 @@
 
                     <td>
 
-                        <form
-                            action="{{ url_for('supprimer_depense_route', depense_id=depense.id) }}"
-                            method="POST"
-                            onsubmit="return confirm('Voulez-vous vraiment supprimer cette dépense ?');"
-                        >
+                        <div class="expense-actions">
+                            <a
+                                href="{{ url_for('modifier_depense_route', depense_id=depense.id) }}"
+                                class="btn-edit-member">
+                                ✏️ Modifier
+                            </a>
+                            <form
+                                action="{{ url_for('supprimer_depense_route', depense_id=depense.id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Voulez-vous vraiment supprimer cette dépense ?');">
+                                <button type="submit" class="btn-delete-member">
+                                    🗑 Supprimer
+                                </button>
+                            </form>
 
-                            <button
-                                type="submit"
-                                class="btn-delete-member"
-                            >
-                                🗑 Supprimer
-                            </button>
-
-                        </form>
+                        </div>
 
                     </td>
 

@@ -19,10 +19,10 @@ def creer_filtre_membre(membre_id):
     return filtre
 
 def convertir_date(value):
+    if isinstance(value, datetime):
+            return value.date()
     if isinstance(value, date):
         return value 
-    if isinstance(value, datetime):
-        return value.date()
     try:
         return datetime.strptime(value , "%Y-%m-%d").date()
     except (ValueError, TypeError):
@@ -35,18 +35,10 @@ def creer_filtre_periode(date_debut, date_fin):
         raise ValueError("La date de début doit être antérieure à la date de fin.")
     def filtre(depense):
         date_depense = convertir_date(depense.date)
-        return debut <= depense.date <= fin
+        return debut <= date_depense <= fin
     return filtre
 
 def filtrer_depenses(groupe, filtre):
     if not callable(filtre):
         raise TypeError("Le filtre doit être une fonction.")
     return list(filter(filtre, groupe.depenses))
-
-
-''' 
-Pour utiliser les fonctions de filtres :
-    filtre = creer_filtre_categorie("Transport")
-    resultat = filtrer_depenses(groupe, filtre)
-
-'''

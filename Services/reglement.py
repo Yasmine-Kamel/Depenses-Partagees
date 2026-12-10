@@ -1,19 +1,53 @@
 
 def regler(soldes):
     """
-    Détermine les virements nécessaires pour équilibrer les soldes du groupe.
+    Calcule les virements nécessaires pour équilibrer les soldes.
+
+    Principe :
+    - Les soldes négatifs représentent les débiteurs.
+    - Les soldes positifs représentent les créditeurs.
+    - On trie les débiteurs et les créditeurs par montant décroissant.
+    - On associe à chaque étape le plus grand débiteur
+      au plus grand créditeur.
+    - Le montant du virement est le minimum entre la dette
+      et la créance.
+
     Paramètre :
-        soldes : dictionnaire {membre_id: solde_en_millimes}
+        soldes : dictionnaire {membre_id: solde_millimes}
+
     Retour :
         Liste de dictionnaires contenant :
         - debiteur_id
         - crediteur_id
-        - montant (en millimes)
-    Algorithme :
-        À chaque étape, on apparie le plus grand débiteur au plus grand créditeur.
+        - montant
     """
+
+    # 1. Vérifier les données
+    if not isinstance(soldes, dict):
+        raise TypeError("Les soldes doivent être un dictionnaire.")
+
+    for membre_id, solde in soldes.items():
+
+        if membre_id is None:
+            raise ValueError("L'identifiant d'un membre ne peut pas être nul.")
+
+        if isinstance(solde, bool) or not isinstance(solde, int):
+            raise TypeError(
+                f"Le solde du membre {membre_id} doit être un entier en millimes."
+            )
+
+    # 2. Vérifier que la somme est exactement nulle
+    # La tolérance de verifier_soldes ne suffit pas pour
+    # garantir un règlement complet.
+    if sum(soldes.values()) != 0:
+        raise ValueError(
+            "Impossible de régler les soldes : leur somme doit être exactement égale à zéro."
+        )
+
+    # 3. Séparer les débiteurs et les créditeurs
     debiteurs = []
     crediteurs = []
+
     for membre_id, solde in soldes.items():
 
         if solde < 0:
@@ -21,20 +55,26 @@ def regler(soldes):
 
         elif solde > 0:
             crediteurs.append([membre_id, solde])
-    # Trier les listes par montant décroissant
+
+    # 4. Trier par montant décroissant
     debiteurs.sort(key=lambda x: x[1], reverse=True)
     crediteurs.sort(key=lambda x: x[1], reverse=True)
-    virements = []
-    i = 0  # Indice du débiteur
-    j = 0  # Indice du créditeur
 
-    # Apparier les débiteurs et les créditeurs
+    # 5. Calculer les virements
+    virements = []
+
+    i = 0
+    j = 0
+
     while i < len(debiteurs) and j < len(crediteurs):
+
         debiteur_id, dette = debiteurs[i]
         crediteur_id, creance = crediteurs[j]
-        # Calculer le montant du virement
+
+        # Le virement correspond au minimum entre la dette
+        # et la créance.
         montant = min(dette, creance)
-        # Enregistrer le virement
+
         virements.append({
             "debiteur_id": debiteur_id,
             "crediteur_id": crediteur_id,
@@ -49,6 +89,17 @@ def regler(soldes):
         # Passer au créditeur suivant si sa créance est réglée
         if crediteurs[j][1] == 0:
             j += 1
+
+    # 6. Vérifier que tous les montants ont été réglés
+    if i != len(debiteurs) or j != len(crediteurs):
+        raise ValueError("Le règlement des soldes est incomplet.")
+
+    # 7. Vérifier le nombre maximal de virements
+    if len(virements) > len(soldes) - 1:
+        raise ValueError(
+            "Le nombre de virements dépasse la limite autorisée."
+        )
+
     return virements
 
 

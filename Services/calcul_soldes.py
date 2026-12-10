@@ -39,13 +39,36 @@ def calculer_soldes(groupe):
     return soldes
 
 def verifier_soldes(soldes):
-    #Vérifie que la somme des soldes est égale à zéro.
-    total = sum(soldes.values())
+    """
+    Vérifie que les soldes sont valides et que leur somme
+    est égale à zéro avec une tolérance de 10 millimes.
+    Exceptions :
+        TypeError si les données ne sont pas valides.
+        ValueError si la somme dépasse la tolérance.
+    """
+    # Vérifier que soldes est un dictionnaire
+    if not isinstance(soldes, dict):
+        raise TypeError("Les soldes doivent être fournis sous forme de dictionnaire.")
 
-    if abs(total) > 10:
+    # Vérifier les montants
+    for membre_id, solde in soldes.items():
+
+        if membre_id is None:
+            raise ValueError("L'identifiant d'un membre ne peut pas être nul.")
+
+        if isinstance(solde, bool) or not isinstance(solde, int):
+            raise TypeError(
+                f"Le solde du membre {membre_id} doit être un entier en millimes."
+            )
+
+    # Calculer la somme des soldes
+    total = sum(soldes.values())
+    # Tolérance : 0.01 TND = 10 millimes
+    tolerance = 10
+    if abs(total) > tolerance:
         raise ValueError(
-            f"Erreur de calcul : la somme des soldes est "
-            f"{total / 1000:.3f} TND, elle devrait être proche de 0."
+            f"Les soldes ne sont pas équilibrés. "
+            f"Somme obtenue : {total} millimes."
         )
 
     return True

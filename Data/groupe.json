@@ -22,7 +22,7 @@
         {
             "id": 1,
             "date": "2026-12-02",
-            "montant_millimes": 90000,
+            "montant_millimes": 80000,
             "payeur_id": 1,
             "beneficiaires_ids": [
                 1,
@@ -51,23 +51,11 @@
             "payeur_id": 3,
             "beneficiaires_ids": [
                 1,
+                2,
                 3
             ],
             "categorie": "Transport",
             "description": "Train"
-        },
-        {
-            "id": 4,
-            "date": "2026-12-09",
-            "montant_millimes": 150000,
-            "payeur_id": 4,
-            "beneficiaires_ids": [
-                1,
-                2,
-                3
-            ],
-            "categorie": "Logement",
-            "description": ""
         }
     ]
 }
