@@ -41,7 +41,8 @@
                 6
             ],
             "categorie": "Transport",
-            "description": "Carburant pour le trajet"
+            "description": "Carburant pour le trajet",
+            "reglee": false
         },
         {
             "id": 2,
@@ -57,7 +58,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Courses pour le petit-déjeuner"
+            "description": "Courses pour le petit-déjeuner",
+            "reglee": false
         },
         {
             "id": 3,
@@ -73,7 +75,8 @@
                 6
             ],
             "categorie": "Hébergement",
-            "description": "Première nuit à l'hôtel"
+            "description": "Première nuit à l'hôtel",
+            "reglee": false
         },
         {
             "id": 4,
@@ -89,7 +92,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Déjeuner au restaurant"
+            "description": "Déjeuner au restaurant",
+            "reglee": false
         },
         {
             "id": 5,
@@ -105,7 +109,8 @@
                 6
             ],
             "categorie": "Loisirs",
-            "description": "Entrées au musée"
+            "description": "Entrées au musée",
+            "reglee": false
         },
         {
             "id": 6,
@@ -121,7 +126,8 @@
                 6
             ],
             "categorie": "Transport",
-            "description": "Taxis en ville"
+            "description": "Taxis en ville",
+            "reglee": false
         },
         {
             "id": 7,
@@ -137,7 +143,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Dîner en groupe"
+            "description": "Dîner en groupe",
+            "reglee": false
         },
         {
             "id": 8,
@@ -153,7 +160,8 @@
                 6
             ],
             "categorie": "Hébergement",
-            "description": "Deuxième nuit à l'hôtel"
+            "description": "Deuxième nuit à l'hôtel",
+            "reglee": false
         },
         {
             "id": 9,
@@ -169,7 +177,8 @@
                 6
             ],
             "categorie": "Loisirs",
-            "description": "Activité nautique"
+            "description": "Activité nautique",
+            "reglee": false
         },
         {
             "id": 10,
@@ -185,7 +194,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Courses au supermarché"
+            "description": "Courses au supermarché",
+            "reglee": false
         },
         {
             "id": 11,
@@ -201,7 +211,8 @@
                 6
             ],
             "categorie": "Transport",
-            "description": "Révision et déplacement"
+            "description": "Révision et déplacement",
+            "reglee": false
         },
         {
             "id": 12,
@@ -217,7 +228,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Repas du week-end"
+            "description": "Repas du week-end",
+            "reglee": false
         },
         {
             "id": 13,
@@ -233,7 +245,8 @@
                 6
             ],
             "categorie": "Hébergement",
-            "description": "Location d'un appartement"
+            "description": "Location d'un appartement",
+            "reglee": false
         },
         {
             "id": 14,
@@ -249,7 +262,8 @@
                 6
             ],
             "categorie": "Loisirs",
-            "description": "Cinéma et activités"
+            "description": "Cinéma et activités",
+            "reglee": false
         },
         {
             "id": 15,
@@ -265,7 +279,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Déjeuner et boissons"
+            "description": "Déjeuner et boissons",
+            "reglee": false
         },
         {
             "id": 16,
@@ -281,7 +296,8 @@
                 6
             ],
             "categorie": "Transport",
-            "description": "Carburant et péages"
+            "description": "Carburant et péages",
+            "reglee": false
         },
         {
             "id": 17,
@@ -297,7 +313,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Grandes courses"
+            "description": "Grandes courses",
+            "reglee": false
         },
         {
             "id": 18,
@@ -313,7 +330,8 @@
                 6
             ],
             "categorie": "Loisirs",
-            "description": "Sortie et jeux"
+            "description": "Sortie et jeux",
+            "reglee": false
         },
         {
             "id": 19,
@@ -329,7 +347,8 @@
                 6
             ],
             "categorie": "Hébergement",
-            "description": "Week-end en maison d'hôtes"
+            "description": "Week-end en maison d'hôtes",
+            "reglee": false
         },
         {
             "id": 20,
@@ -345,7 +364,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Restaurant et courses"
+            "description": "Restaurant et courses",
+            "reglee": false
         },
         {
             "id": 21,
@@ -361,7 +381,8 @@
                 6
             ],
             "categorie": "Transport",
-            "description": "Transport collectif"
+            "description": "Transport collectif",
+            "reglee": false
         },
         {
             "id": 22,
@@ -377,7 +398,8 @@
                 6
             ],
             "categorie": "Loisirs",
-            "description": "Visite guidée"
+            "description": "Visite guidée",
+            "reglee": false
         },
         {
             "id": 23,
@@ -393,7 +415,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Dîner pour le groupe"
+            "description": "Dîner pour le groupe",
+            "reglee": false
         },
         {
             "id": 24,
@@ -409,7 +432,8 @@
                 6
             ],
             "categorie": "Hébergement",
-            "description": "Dernière nuit du séjour"
+            "description": "Dernière nuit du séjour",
+            "reglee": false
         },
         {
             "id": 25,
@@ -425,7 +449,8 @@
                 6
             ],
             "categorie": "Loisirs",
-            "description": "Activité de groupe"
+            "description": "Activité de groupe",
+            "reglee": false
         },
         {
             "id": 26,
@@ -441,7 +466,8 @@
                 6
             ],
             "categorie": "Transport",
-            "description": "Déplacements locaux"
+            "description": "Déplacements locaux",
+            "reglee": false
         },
         {
             "id": 27,
@@ -457,7 +483,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Courses de fin de séjour"
+            "description": "Courses de fin de séjour",
+            "reglee": false
         },
         {
             "id": 28,
@@ -473,7 +500,8 @@
                 6
             ],
             "categorie": "Hébergement",
-            "description": "Location pour une sortie"
+            "description": "Location pour une sortie",
+            "reglee": false
         },
         {
             "id": 29,
@@ -489,7 +517,8 @@
                 6
             ],
             "categorie": "Alimentation",
-            "description": "Petit-déjeuner et boissons"
+            "description": "Petit-déjeuner et boissons",
+            "reglee": false
         },
         {
             "id": 30,
@@ -505,7 +534,8 @@
                 6
             ],
             "categorie": "Loisirs",
-            "description": "Activité de clôture"
+            "description": "Activité de clôture",
+            "reglee": false
         }
     ]
 }

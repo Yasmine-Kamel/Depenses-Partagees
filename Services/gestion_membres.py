@@ -1,3 +1,4 @@
+from Models import groupe
 from Models.membre import Membre
 
 def ajouter_membre(groupe, nom):
@@ -33,29 +34,28 @@ def rechercher_membre(groupe, membre_id):
 
 def supprimer_membre(groupe, membre_id):
     """
-    Supprime un membre s'il n'est référencé dans aucune dépense.
-
-    Cette règle sera adaptée ensuite pour tenir compte des dépenses réglées et non réglées.
-    """
-
+    - Un membre ayant au moins une dépense non réglée ne peut pas être supprimé.
+    - Un membre dont toutes les dépenses sont réglées peut être supprimé.
+    - Un membre qui ne figure dans aucune dépense peut être supprimé normalement."""
     membre = rechercher_membre(groupe, membre_id)
 
-    if membre is None:
-        raise ValueError("Membre introuvable.")
-    for depense in groupe.depenses:
-        if depense.payeur_id == membre_id:
-            raise ValueError(
-                "Impossible de supprimer ce membre : "
-                "il est payeur dans une dépense."
-            )
+    # Rechercher les dépenses non réglées
+    depenses_non_reglees = [
+        depense
+        for depense in groupe.depenses
+        if not depense.reglee
+        and (
+            depense.payeur_id == membre_id
+            or membre_id in depense.beneficiaires_ids
+        )
+    ]
 
-        if membre_id in depense.beneficiaires_ids:
-            raise ValueError(
-                "Impossible de supprimer ce membre : "
-                "il est bénéficiaire d'une dépense."
-            )
-
-    groupe.membres.remove(membre)
+    if depenses_non_reglees:
+        raise ValueError(
+            f"Impossible de supprimer {membre.nom} : "
+            f"il possède {len(depenses_non_reglees)} "
+            "dépense(s) non réglée(s)."
+        )
     return membre
 
 

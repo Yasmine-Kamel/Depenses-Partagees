@@ -40,6 +40,7 @@
 </div>
 
 <!-- FORMULAIRE D'AJOUT / MODIFICATION -->
+
 <div class="member-form-card">
 
     <div class="section-heading">
@@ -97,7 +98,6 @@
                 <label for="payeur_id">Payé par</label>
 
                 <select id="payeur_id" name="payeur_id" required>
-
                     <option value>Choisir un payeur</option>
 
                     {% for membre in membres %}
@@ -108,7 +108,6 @@
                         {{ membre.nom }}
                     </option>
                     {% endfor %}
-
                 </select>
             </div>
 
@@ -118,7 +117,10 @@
 
                 <select id="categorie" name="categorie" required>
 
-                    <option value>Choisir une catégorie</option>
+                    <option value disabled
+                        {% if not edit_depense %}selected{% endif %}>
+                        Choisir une catégorie
+                    </option>
 
                     {% for cat in [
                     "Alimentation",
@@ -128,16 +130,43 @@
                     "Santé",
                     "Autre"
                     ] %}
+
                     <option
                         value="{{ cat }}"
-                        {% if edit_depense and edit_depense.categorie == cat
-                        %}selected{% endif %}>
+                        {% if edit_depense and edit_depense.categorie == cat %}
+                        selected
+                        {% endif %}>
                         {{ cat }}
                     </option>
+
                     {% endfor %}
 
                 </select>
             </div>
+            <!-- STATUT DU RÈGLEMENT : MODIFICATION UNIQUEMENT -->
+            {% if edit_depense %}
+            <div class="form-group">
+                <label for="reglee">Statut du règlement</label>
+
+                <select id="reglee" name="reglee" required>
+                    <option
+                        value="false"
+                        {% if not edit_depense.reglee %}selected{% endif %}>
+                        Non réglée
+                    </option>
+
+                    <option
+                        value="true"
+                        {% if edit_depense.reglee %}selected{% endif %}>
+                        Réglée
+                    </option>
+                </select>
+
+                <p class="form-hint">
+                    Choisissez l'état actuel du règlement de cette dépense.
+                </p>
+            </div>
+            {% endif %}
 
         </div>
 
@@ -280,6 +309,7 @@
                     <th>Catégorie</th>
                     <th>Payeur</th>
                     <th>Montant</th>
+                    <th>Statut</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -316,26 +346,65 @@
                             TND
                         </strong>
                     </td>
-
                     <td>
-
+                        {% if depense.reglee %}
+                        <span class="status-badge status-paid">
+                            ✓ Réglée
+                        </span>
+                        {% else %}
+                        <span class="status-badge status-unpaid">
+                            ● Non réglée
+                        </span>
+                        {% endif %}
+                    </td>
+                    <td>
                         <div class="expense-actions">
+
+                            <!-- MODIFIER -->
                             <a
                                 href="{{ url_for('modifier_depense_route', depense_id=depense.id) }}"
                                 class="btn-edit-member">
                                 ✏️ Modifier
                             </a>
+
+                            <!-- RÉGLER / ANNULER LE RÈGLEMENT -->
+                            {% if depense.reglee %}
+                            <form
+                                action="{{ url_for('changer_statut_depense', depense_id=depense.id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Voulez-vous annuler le règlement de cette dépense ?');">
+
+                                <input type="hidden" name="reglee"
+                                    value="false">
+
+                                <button type="submit" class="btn-status-unpaid">
+                                    ↩ Annuler le règlement
+                                </button>
+                            </form>
+
+                            {% else %}
+                            <form
+                                action="{{ url_for('changer_statut_depense', depense_id=depense.id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Confirmer que cette dépense est réglée ?');">
+
+                                <input type="hidden" name="reglee" value="true">
+
+                            </form>
+                            {% endif %}
+
+                            <!-- SUPPRIMER -->
                             <form
                                 action="{{ url_for('supprimer_depense_route', depense_id=depense.id) }}"
                                 method="POST"
                                 onsubmit="return confirm('Voulez-vous vraiment supprimer cette dépense ?');">
+
                                 <button type="submit" class="btn-delete-member">
                                     🗑 Supprimer
                                 </button>
                             </form>
 
                         </div>
-
                     </td>
 
                 </tr>

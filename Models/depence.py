@@ -1,8 +1,14 @@
 class Depense:
     def __init__(
-        self, id, date, montant_millimes,
-        payeur_id, beneficiaires_ids,
-        categorie, description
+        self,
+        id,
+        date,
+        montant_millimes,
+        payeur_id,
+        beneficiaires_ids,
+        categorie,
+        description,
+        reglee=False
     ):
         self.id = id
         self.date = date
@@ -11,3 +17,8 @@ class Depense:
         self.beneficiaires_ids = beneficiaires_ids
         self.categorie = categorie
         self.description = description
+        self.reglee = reglee
+"""
+    reglee = False : dépense non réglée.
+    reglee = True : dépense réglée et par defaut n'est pas réglée.
+"""

@@ -35,7 +35,7 @@ def sauvegarder_groupe(groupe, chemin=None):
         "membres": [
             {
                 "id": membre.id,
-                "nom": membre.nom
+                "nom": membre.nom,
             }
             for membre in groupe.membres
         ],
@@ -48,7 +48,8 @@ def sauvegarder_groupe(groupe, chemin=None):
                 "payeur_id": depense.payeur_id,
                 "beneficiaires_ids": depense.beneficiaires_ids,
                 "categorie": depense.categorie,
-                "description": depense.description
+                "description": depense.description,
+                "reglee": depense.reglee
             }
             for depense in groupe.depenses
         ]
@@ -105,25 +106,24 @@ def charger_groupe(chemin=None):
     for membre_data in donnees.get("membres", []):
 
         membre = Membre(
-            membre_data["id"],
-            membre_data["nom"]
-        )
-
+        membre_data["id"],
+        membre_data["nom"],
+    )
         groupe.membres.append(membre)
 
     # Recréer les dépenses
     for depense_data in donnees.get("depenses", []):
 
         depense = Depense(
-            depense_data["id"],
-            date.fromisoformat(depense_data["date"]),
-            depense_data["montant_millimes"],
-            depense_data["payeur_id"],
-            depense_data["beneficiaires_ids"],
-            depense_data["categorie"],
-            depense_data["description"]
-        )
-
+        depense_data["id"],
+        date.fromisoformat(depense_data["date"]),
+        depense_data["montant_millimes"],
+        depense_data["payeur_id"],
+        depense_data["beneficiaires_ids"],
+        depense_data["categorie"],
+        depense_data["description"],
+        depense_data.get("reglee", False)
+    )
         groupe.depenses.append(depense)
 
     return groupe

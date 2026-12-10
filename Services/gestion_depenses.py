@@ -98,7 +98,8 @@ def modifier_depense(groupe, depense_id, **modifications):#utilise (Kwargs) des 
         "payeur_id",
         "beneficiaires_ids",
         "categorie",
-        "description"
+        "description",
+        "reglee"
     }
     champs_invalides = set(modifications) - champs
     if champs_invalides:
@@ -112,6 +113,7 @@ def modifier_depense(groupe, depense_id, **modifications):#utilise (Kwargs) des 
     nouveaux_beneficiaires = depense.beneficiaires_ids
     nouvelle_categorie = depense.categorie
     nouvelle_description = depense.description
+    nouvelle_reglee = depense.reglee
     if "date_depense" in modifications:
         nouvelle_date = valider_date(
             modifications["date_depense"]

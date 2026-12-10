@@ -9,6 +9,8 @@ def calculer_soldes(groupe):
     En cas de division non exacte, le reste est attribué au premier bénéficiaire de la liste  """
     soldes = {membre.id: 0 for membre in groupe.membres}
     for depense in groupe.depenses:
+        if depense.reglee:
+            continue
         montant = depense.montant_millimes
         payeur_id = depense.payeur_id
         beneficiaires = depense.beneficiaires_ids

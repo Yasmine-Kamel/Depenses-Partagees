@@ -1322,6 +1322,47 @@ GESTION DES DEPENSES
         font-size: 18px;
     }
 }
+/* Statut des dépenses */
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-paid {
+    background-color: #e5f5ed;
+    color: #25845b;
+}
+
+.status-unpaid {
+    background-color: #fff2df;
+    color: #b7791f;
+}
+
+/* Boutons de règlement */
+.btn-status-paid,
+.btn-status-unpaid {
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.btn-status-paid {
+    background-color: #e5f5ed;
+    color: #25845b;
+}
+
+.btn-status-unpaid {
+    background-color: #fff2df;
+    color: #b7791f;
+}
 
 /* =========================================
    GRAPHIQUES MATPLOTLIB

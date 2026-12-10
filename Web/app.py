@@ -406,6 +406,43 @@ def modifier_depense_route(depense_id):
     )
 
 
+@app.route("/depenses/statut/<int:depense_id>", methods=["POST"])
+def changer_statut_depense(depense_id):
+
+    # Rechercher la dépense
+    depense = next(
+        (d for d in groupe.depenses if d.id == depense_id),
+        None
+    )
+
+    # Vérifier son existence
+    if depense is None:
+        flash("Dépense introuvable.", "error")
+        return redirect(url_for("depenses"))
+
+    # Récupérer le nouveau statut
+    nouveau_statut = request.form.get("reglee")
+
+    # Vérifier la valeur reçue
+    if nouveau_statut not in ("true", "false"):
+        flash("Statut invalide.", "error")
+        return redirect(url_for("depenses"))
+
+    # Mettre à jour le statut
+    depense.reglee = (nouveau_statut == "true")
+
+    # Sauvegarder les modifications
+    sauvegarder_groupe(groupe)
+
+    # Message de confirmation
+    if depense.reglee:
+        flash("Dépense marquée comme réglée.", "success")
+    else:
+        flash("Le règlement de la dépense a été annulé.", "success")
+
+    return redirect(url_for("depenses"))
+
+
 @app.route("/depenses/supprimer/<int:depense_id>", methods=["POST"])
 def supprimer_depense_route(depense_id):
 
