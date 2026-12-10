@@ -1,0 +1,61 @@
+{
+    "nom": "Voyage",
+    "membres": [
+        {
+            "id": 1,
+            "nom": "Ali"
+        },
+        {
+            "id": 2,
+            "nom": "Sara"
+        },
+        {
+            "id": 3,
+            "nom": "Omar"
+        },
+        {
+            "id": 4,
+            "nom": "Ben zina rahma"
+        }
+    ],
+    "depenses": [
+        {
+            "id": 1,
+            "date": "2026-12-02",
+            "montant_millimes": 80000,
+            "payeur_id": 1,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3
+            ],
+            "categorie": "Transport",
+            "description": "Taxi - trajet aéroport"
+        },
+        {
+            "id": 2,
+            "date": "2026-12-05",
+            "montant_millimes": 60000,
+            "payeur_id": 2,
+            "beneficiaires_ids": [
+                1,
+                2
+            ],
+            "categorie": "Restaurant",
+            "description": "Déjeuner"
+        },
+        {
+            "id": 3,
+            "date": "2026-12-10",
+            "montant_millimes": 120000,
+            "payeur_id": 3,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3
+            ],
+            "categorie": "Transport",
+            "description": "Train"
+        }
+    ]
+}

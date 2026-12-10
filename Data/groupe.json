@@ -1,5 +1,5 @@
 {
-    "nom": "Voyage",
+    "nom": "Voyage entre amis - SplitEase",
     "membres": [
         {
             "id": 1,
@@ -15,47 +15,497 @@
         },
         {
             "id": 4,
-            "nom": "Ben zina rahma"
+            "nom": "Yasmine"
+        },
+        {
+            "id": 5,
+            "nom": "Amine"
+        },
+        {
+            "id": 6,
+            "nom": "Nour"
         }
     ],
     "depenses": [
         {
             "id": 1,
-            "date": "2026-12-02",
-            "montant_millimes": 80000,
+            "date": "2026-09-02",
+            "montant_millimes": 180000,
             "payeur_id": 1,
             "beneficiaires_ids": [
                 1,
                 2,
-                3
+                3,
+                4,
+                5,
+                6
             ],
             "categorie": "Transport",
-            "description": "Taxi - trajet aéroport"
+            "description": "Carburant pour le trajet"
         },
         {
             "id": 2,
-            "date": "2026-12-05",
-            "montant_millimes": 60000,
+            "date": "2026-09-03",
+            "montant_millimes": 96000,
             "payeur_id": 2,
             "beneficiaires_ids": [
                 1,
-                2
+                2,
+                3,
+                4,
+                5,
+                6
             ],
-            "categorie": "Restaurant",
-            "description": "Déjeuner"
+            "categorie": "Alimentation",
+            "description": "Courses pour le petit-déjeuner"
         },
         {
             "id": 3,
-            "date": "2026-12-10",
-            "montant_millimes": 120000,
+            "date": "2026-09-04",
+            "montant_millimes": 240000,
             "payeur_id": 3,
             "beneficiaires_ids": [
                 1,
                 2,
-                3
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Hébergement",
+            "description": "Première nuit à l'hôtel"
+        },
+        {
+            "id": 4,
+            "date": "2026-09-05",
+            "montant_millimes": 54000,
+            "payeur_id": 4,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Déjeuner au restaurant"
+        },
+        {
+            "id": 5,
+            "date": "2026-09-06",
+            "montant_millimes": 42000,
+            "payeur_id": 5,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Loisirs",
+            "description": "Entrées au musée"
+        },
+        {
+            "id": 6,
+            "date": "2026-09-07",
+            "montant_millimes": 75000,
+            "payeur_id": 6,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
             ],
             "categorie": "Transport",
-            "description": "Train"
+            "description": "Taxis en ville"
+        },
+        {
+            "id": 7,
+            "date": "2026-09-08",
+            "montant_millimes": 132000,
+            "payeur_id": 1,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Dîner en groupe"
+        },
+        {
+            "id": 8,
+            "date": "2026-09-10",
+            "montant_millimes": 360000,
+            "payeur_id": 2,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Hébergement",
+            "description": "Deuxième nuit à l'hôtel"
+        },
+        {
+            "id": 9,
+            "date": "2026-09-11",
+            "montant_millimes": 28500,
+            "payeur_id": 3,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Loisirs",
+            "description": "Activité nautique"
+        },
+        {
+            "id": 10,
+            "date": "2026-09-12",
+            "montant_millimes": 68000,
+            "payeur_id": 4,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Courses au supermarché"
+        },
+        {
+            "id": 11,
+            "date": "2026-10-01",
+            "montant_millimes": 125000,
+            "payeur_id": 5,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Transport",
+            "description": "Révision et déplacement"
+        },
+        {
+            "id": 12,
+            "date": "2026-10-03",
+            "montant_millimes": 88000,
+            "payeur_id": 6,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Repas du week-end"
+        },
+        {
+            "id": 13,
+            "date": "2026-10-05",
+            "montant_millimes": 210000,
+            "payeur_id": 1,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Hébergement",
+            "description": "Location d'un appartement"
+        },
+        {
+            "id": 14,
+            "date": "2026-10-08",
+            "montant_millimes": 47000,
+            "payeur_id": 2,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Loisirs",
+            "description": "Cinéma et activités"
+        },
+        {
+            "id": 15,
+            "date": "2026-10-11",
+            "montant_millimes": 73500,
+            "payeur_id": 3,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Déjeuner et boissons"
+        },
+        {
+            "id": 16,
+            "date": "2026-10-14",
+            "montant_millimes": 92000,
+            "payeur_id": 4,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Transport",
+            "description": "Carburant et péages"
+        },
+        {
+            "id": 17,
+            "date": "2026-10-18",
+            "montant_millimes": 155000,
+            "payeur_id": 5,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Grandes courses"
+        },
+        {
+            "id": 18,
+            "date": "2026-10-22",
+            "montant_millimes": 64000,
+            "payeur_id": 6,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Loisirs",
+            "description": "Sortie et jeux"
+        },
+        {
+            "id": 19,
+            "date": "2026-11-02",
+            "montant_millimes": 275000,
+            "payeur_id": 2,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Hébergement",
+            "description": "Week-end en maison d'hôtes"
+        },
+        {
+            "id": 20,
+            "date": "2026-11-04",
+            "montant_millimes": 118000,
+            "payeur_id": 3,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Restaurant et courses"
+        },
+        {
+            "id": 21,
+            "date": "2026-11-07",
+            "montant_millimes": 83000,
+            "payeur_id": 4,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Transport",
+            "description": "Transport collectif"
+        },
+        {
+            "id": 22,
+            "date": "2026-11-10",
+            "montant_millimes": 51000,
+            "payeur_id": 5,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Loisirs",
+            "description": "Visite guidée"
+        },
+        {
+            "id": 23,
+            "date": "2026-11-13",
+            "montant_millimes": 146000,
+            "payeur_id": 6,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Dîner pour le groupe"
+        },
+        {
+            "id": 24,
+            "date": "2026-11-17",
+            "montant_millimes": 195000,
+            "payeur_id": 1,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Hébergement",
+            "description": "Dernière nuit du séjour"
+        },
+        {
+            "id": 25,
+            "date": "2026-11-20",
+            "montant_millimes": 39500,
+            "payeur_id": 2,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Loisirs",
+            "description": "Activité de groupe"
+        },
+        {
+            "id": 26,
+            "date": "2026-11-24",
+            "montant_millimes": 67000,
+            "payeur_id": 3,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Transport",
+            "description": "Déplacements locaux"
+        },
+        {
+            "id": 27,
+            "date": "2026-11-27",
+            "montant_millimes": 104000,
+            "payeur_id": 4,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Courses de fin de séjour"
+        },
+        {
+            "id": 28,
+            "date": "2026-12-01",
+            "montant_millimes": 225000,
+            "payeur_id": 5,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Hébergement",
+            "description": "Location pour une sortie"
+        },
+        {
+            "id": 29,
+            "date": "2026-12-03",
+            "montant_millimes": 59000,
+            "payeur_id": 6,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Alimentation",
+            "description": "Petit-déjeuner et boissons"
+        },
+        {
+            "id": 30,
+            "date": "2026-12-05",
+            "montant_millimes": 112000,
+            "payeur_id": 1,
+            "beneficiaires_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+            ],
+            "categorie": "Loisirs",
+            "description": "Activité de clôture"
         }
     ]
 }
