@@ -18,7 +18,6 @@
     </div>
 </div>
 
-
 <!-- CARTES RECAPITULATIVES -->
 <div class="stats-cards">
 
@@ -56,7 +55,6 @@
 
 </div>
 
-
 <!-- DEPENSES PAR MEMBRE -->
 <div class="members-list-card">
 
@@ -87,11 +85,13 @@
                     <td><strong>{{ nom }}</strong></td>
 
                     <td>
-                        {{ "%.3f"|format(total_paye.get(membre_id, 0) / 1000) }} TND
+                        {{ "%.3f"|format(total_paye.get(membre_id, 0) / 1000) }}
+                        TND
                     </td>
 
                     <td>
-                        {{ "%.3f"|format(total_du.get(membre_id, 0) / 1000) }} TND
+                        {{ "%.3f"|format(total_du.get(membre_id, 0) / 1000) }}
+                        TND
                     </td>
                 </tr>
                 {% endfor %}
@@ -111,7 +111,6 @@
     {% endif %}
 
 </div>
-
 
 <!-- DEPENSES PAR CATEGORIE -->
 <div class="members-list-card">
@@ -168,7 +167,6 @@
 
 </div>
 
-
 <!-- GRAPHIQUES MATPLOTLIB -->
 <div class="members-list-card">
 
@@ -180,7 +178,6 @@
         <span class="section-icon">📊</span>
     </div>
 
-
     <!-- GRAPHIQUE PAR MEMBRE -->
     <div class="stats-section">
 
@@ -189,20 +186,18 @@
 
         {% if graphiques.par_membre %}
 
-            <img
-                src="data:image/png;base64,{{ graphiques.par_membre }}"
-                alt="Graphique des dépenses par membre"
-                class="graphique-image"
-            >
+        <img
+            src="data:image/png;base64,{{ graphiques.par_membre }}"
+            alt="Graphique des dépenses par membre"
+            class="graphique-image">
 
         {% else %}
 
-            <p>Aucune donnée disponible pour ce graphique.</p>
+        <p>Aucune donnée disponible pour ce graphique.</p>
 
         {% endif %}
 
     </div>
-
 
     <!-- GRAPHIQUE PAR CATEGORIE -->
     <div class="stats-section">
@@ -212,21 +207,20 @@
 
         {% if graphiques.par_categorie %}
 
-            <img
-                src="data:image/png;base64,{{ graphiques.par_categorie }}"
-                alt="Graphique des dépenses par catégorie"
-                class="graphique-image"
-            >
+        <img
+            src="data:image/png;base64,{{ graphiques.par_categorie }}"
+            alt="Graphique des dépenses par catégorie"
+            class="graphique-image">
 
         {% else %}
 
-            <p>Aucune donnée disponible pour ce graphique.</p>
+        <p>Aucune donnée disponible pour ce graphique.</p>
 
         {% endif %}
 
     </div>
 
-
+    <!-- GRAPHIQUE CIRCULAIRE -->
     <!-- GRAPHIQUE CIRCULAIRE -->
     <div class="stats-section">
 
@@ -235,20 +229,20 @@
 
         {% if graphiques.repartition_categories %}
 
+        <div class="graphique-circulaire-container">
             <img
                 src="data:image/png;base64,{{ graphiques.repartition_categories }}"
                 alt="Diagramme circulaire des dépenses par catégorie"
-                class="graphique-image"
-            >
+                class="graphique-image graphique-circulaire">
+        </div>
 
         {% else %}
 
-            <p>Aucune donnée disponible pour ce graphique.</p>
+        <p>Aucune donnée disponible pour ce graphique.</p>
 
         {% endif %}
 
     </div>
-
 
     <!-- GRAPHIQUE PAR MOIS -->
     <div class="stats-section">
@@ -258,22 +252,20 @@
 
         {% if graphiques.par_mois %}
 
-            <img
-                src="data:image/png;base64,{{ graphiques.par_mois }}"
-                alt="Graphique de l'évolution des dépenses par mois"
-                class="graphique-image"
-            >
+        <img
+            src="data:image/png;base64,{{ graphiques.par_mois }}"
+            alt="Graphique de l'évolution des dépenses par mois"
+            class="graphique-image">
 
         {% else %}
 
-            <p>Aucune donnée disponible pour ce graphique.</p>
+        <p>Aucune donnée disponible pour ce graphique.</p>
 
         {% endif %}
 
     </div>
 
 </div>
-
 
 <!-- EVOLUTION MENSUELLE : TABLEAU -->
 <div class="members-list-card">

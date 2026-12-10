@@ -120,7 +120,7 @@ def graphique_repartition_categories(groupe):
         for montant in depenses.values()
     ]
 
-    plt.figure(figsize=(7, 7))
+    plt.figure(figsize=(5, 4))
 
     plt.pie(
         montants,

@@ -1,0 +1,6 @@
+
+# Web framework
+Flask>=3.0,<4.0
+
+# Data visualization
+matplotlib>=3.8,<4.0

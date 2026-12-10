@@ -1367,7 +1367,46 @@ GESTION DES DEPENSES
 /* =========================================
    GRAPHIQUES MATPLOTLIB
 ========================================= */
+/* =========================================
+   GRAPHIQUES MATPLOTLIB
+========================================= */
 
+.graphique-image {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Centrage de tous les graphiques */
+.stats-section {
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.stats-section img.graphique-image {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Conteneur du graphique circulaire */
+.graphique-circulaire-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.graphique-circulaire {
+    width: 650px;
+    max-width: 100%;
+    height: auto;
+}
 .stats-section {
     background: #ffffff;
     border: 1px solid #e8eaf0;
@@ -1388,14 +1427,22 @@ GESTION DES DEPENSES
     margin-bottom: 15px;
 }
 
-.graphique-image {
-    display: block;
+/* Centrage du graphique circulaire */
+.graphique-circulaire-container {
     width: 100%;
-    max-width: 850px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.graphique-circulaire {
+    display: block;
+    width: 650px;
+    max-width: 100%;
     height: auto;
     margin: 0 auto;
 }
-
 
 /* ============================================
    BARRE D'EXPORTATION FIXE
